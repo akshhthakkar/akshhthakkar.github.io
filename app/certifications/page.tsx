@@ -7,6 +7,17 @@ import { Card } from "../components/card";
 import { motion } from "framer-motion";
 import { Award, CheckCircle } from "lucide-react";
 
+type CertType =
+  | "simulation"
+  | "hackathon"
+  | "certification"
+  | "education"
+  | "training"
+  | "internship"
+  | "award"
+  | "startup"
+  | "workshop";
+
 // Certifications in chronological order (Newest -> Oldest)
 const certifications: {
   title: string;
@@ -15,7 +26,30 @@ const certifications: {
   link: string;
   date: string;
   verifyUrl?: string;
+  type: CertType;
 }[] = [
+  {
+    title: "Certified Application Developer (CAD)",
+    issuer: "ServiceNow",
+    description:
+      "Certified to build and ship apps on the ServiceNow platform — custom data models, UIs, scripted business logic, security controls, and third-party integrations.",
+    link: "/images/ServiceNow_CAD.pdf",
+    date: "2026",
+    verifyUrl:
+      "https://www.credly.com/badges/2eb90a55-541b-4879-954c-148f3cee638c/public_url",
+    type: "certification",
+  },
+  {
+    title: "Certified System Administrator (CSA)",
+    issuer: "ServiceNow",
+    description:
+      "Certified to administer and maintain the ServiceNow platform — app configuration, database management, workflow automation, self-service portals, and system integrations.",
+    link: "/images/ServiceNow_CSA.pdf",
+    date: "2026",
+    verifyUrl:
+      "https://www.credly.com/badges/8839b902-5ae7-4a06-b358-879ebf0c5838/public_url",
+    type: "certification",
+  },
   {
     title: "Software Engineering Job Simulation",
     issuer: "Forage",
@@ -23,6 +57,7 @@ const certifications: {
       "Completed JPMorganChase's Software Engineering Job Simulation on Forage with hands-on experience in Kafka, Spring Boot microservices, REST APIs, JPA, and testing.",
     link: "/images/JP Morgan Chase.pdf",
     date: "2026",
+    type: "simulation",
   },
   {
     title: "Vibe Hack 2.0",
@@ -31,6 +66,7 @@ const certifications: {
       "Secured a position among the Top 5,000 teams out of 25,000 at BuildWithIndia Vibe Hack 2.0 Hackathon, demonstrating strong problem-solving, teamwork, and real-world tech skills.",
     link: "/images/Devnovate.pdf",
     date: "2026",
+    type: "hackathon",
   },
   {
     title: "AWS Solutions Architecture Job Simulation",
@@ -39,6 +75,7 @@ const certifications: {
       "Completed an AWS Solutions Architecture job simulation focused on designing scalable, highly available cloud architectures.",
     link: "/images/Solutions Architecture Job Simulation.pdf",
     date: "2026",
+    type: "simulation",
   },
   {
     title: "AWS Cloud Foundations",
@@ -49,6 +86,7 @@ const certifications: {
     date: "2025",
     verifyUrl:
       "https://www.credly.com/badges/5ed2f142-4ae8-46dd-9ac2-c9b13962cf1d",
+    type: "certification",
   },
   {
     title: "Diploma in Computer Engineering",
@@ -56,6 +94,7 @@ const certifications: {
     description: "Completed Diploma in Computer Engineering with 10 CGPA.",
     link: "/images/Diploma Certificate .pdf",
     date: "2024",
+    type: "education",
   },
   {
     title: "Smart Coder (DSA)",
@@ -63,7 +102,8 @@ const certifications: {
     description:
       "Data Structures and Algorithms training in 40 Day Impact course.",
     link: "/images/Smart Interviews Certificate.pdf",
-    date: "2024",
+    date: "2025",
+    type: "training",
   },
   {
     title: "Listening Skills Finalist",
@@ -71,6 +111,7 @@ const certifications: {
     description: "Finalist in the Listening Skills event at Global Fun Fest",
     link: "/images/Listening.pdf",
     date: "2024",
+    type: "award",
   },
   {
     title: "MERN Stack Internship",
@@ -78,6 +119,7 @@ const certifications: {
     description: "6-month internship delivering a full-stack web application.",
     link: "/images/OneTechnologies.pdf",
     date: "2024",
+    type: "internship",
   },
   {
     title: "Ideathon Winner",
@@ -85,6 +127,7 @@ const certifications: {
     description: "Secured 1st place in Ideathon competition leading a team.",
     link: "/images/Ideathon.pdf",
     date: "2023",
+    type: "award",
   },
   {
     title: "Startup Incubation",
@@ -92,6 +135,7 @@ const certifications: {
     description: "Startup idea incubated at Ignite, secured ₹2L funding.",
     link: "/images/Startup Incubation.jpg",
     date: "2023",
+    type: "startup",
   },
   {
     title: "Ignite Internship",
@@ -99,6 +143,7 @@ const certifications: {
     description: "15-day internship working on startup idea validation.",
     link: "/images/Ignite Internship Certificate .pdf",
     date: "2023",
+    type: "internship",
   },
   {
     title: "Computer Networks Workshop",
@@ -106,6 +151,7 @@ const certifications: {
     description: "Hands-on experience in Computer Networks.",
     link: "/images/CN Workshop.pdf",
     date: "2023",
+    type: "workshop",
   },
   {
     title: "Python Programming",
@@ -113,6 +159,7 @@ const certifications: {
     description: "Completed 100+ hours of training in python with A+ grade.",
     link: "/images/Python - A.pdf",
     date: "2023",
+    type: "training",
   },
   {
     title: "Multilingual Programming",
@@ -121,8 +168,60 @@ const certifications: {
       "C, C++, Java, JS, HTML, CSS course (144+ hours) with A grade.",
     link: "/images/Multilingual.pdf",
     date: "2022",
+    type: "training",
   },
 ];
+
+const typeStyles: Record<CertType, { label: string; classes: string }> = {
+  simulation: {
+    label: "Simulation",
+    classes: "bg-teal-500/10 text-teal-400 border-teal-500/30",
+  },
+  hackathon: {
+    label: "Hackathon",
+    classes: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+  },
+  certification: {
+    label: "Certification",
+    classes: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
+  },
+  education: {
+    label: "Education",
+    classes: "bg-blue-500/10 text-blue-400 border-blue-500/30",
+  },
+  training: {
+    label: "Training",
+    classes: "bg-zinc-500/10 text-zinc-400 border-zinc-500/30",
+  },
+  internship: {
+    label: "Internship",
+    classes: "bg-sky-500/10 text-sky-400 border-sky-500/30",
+  },
+  award: {
+    label: "Award",
+    classes: "bg-yellow-500/10 text-yellow-400 border-yellow-500/30",
+  },
+  startup: {
+    label: "Startup",
+    classes: "bg-violet-500/10 text-violet-400 border-violet-500/30",
+  },
+  workshop: {
+    label: "Workshop",
+    classes: "bg-orange-500/10 text-orange-400 border-orange-500/30",
+  },
+};
+
+// Group by year
+const groupedByYear = certifications.reduce<
+  Record<string, typeof certifications>
+>((acc, cert) => {
+  if (!acc[cert.date]) acc[cert.date] = [];
+  acc[cert.date].push(cert);
+  return acc;
+}, {});
+const years = Object.keys(groupedByYear).sort(
+  (a, b) => Number(b) - Number(a)
+);
 
 export default function CertificationsPage() {
   const container = {
@@ -130,20 +229,18 @@ export default function CertificationsPage() {
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.08,
       },
     },
   };
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
   };
 
   return (
     <div className="relative pb-16 min-h-screen overflow-hidden">
-      <Navigation />
-
       <Navigation />
 
       <div className="px-6 pt-20 mx-auto space-y-8 max-w-7xl lg:px-8 md:space-y-16 md:pt-24 lg:pt-32">
@@ -158,65 +255,98 @@ export default function CertificationsPage() {
 
         <div className="w-full h-px bg-zinc-800" />
 
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-1 gap-8 mx-auto md:grid-cols-2 lg:grid-cols-3"
-        >
-          {certifications.map((cert, index) => (
-            <motion.div key={index} variants={item}>
-              <Card>
-                <article className="relative w-full h-full p-4 md:p-8 pb-16 md:pb-20">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs text-zinc-100">
-                      <time dateTime={cert.date}>{cert.date}</time>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-zinc-500 text-xs flex items-center gap-1">
-                        <Award className="w-4 h-4" />
-                        {cert.issuer}
-                      </span>
-                    </div>
-                  </div>
+        {/* Year-grouped sections */}
+        <div className="space-y-16">
+          {years.map((year) => (
+            <motion.div
+              key={year}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5 }}
+            >
+              {/* Year header */}
+              <div className="flex items-center gap-4 mb-8">
+                <span className="text-xl font-bold text-zinc-200 font-display">
+                  {year}
+                </span>
+                <div className="flex-1 h-px bg-zinc-800" />
+                <span className="text-xs text-zinc-600 font-mono">
+                  {groupedByYear[year].length} item
+                  {groupedByYear[year].length > 1 ? "s" : ""}
+                </span>
+              </div>
 
-                  <Link
-                    href={cert.link}
-                    target="_blank"
-                    className="block group"
-                  >
-                    <h2 className="mt-4 text-xl font-bold text-zinc-100 group-hover:text-white lg:text-2xl font-display">
-                      {cert.title}
-                    </h2>
-                    <p className="mt-4 leading-7 duration-150 text-zinc-400 group-hover:text-zinc-300 text-sm">
-                      {cert.description}
-                    </p>
-                  </Link>
+              <motion.div
+                variants={container}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-40px" }}
+                className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              >
+                {groupedByYear[year].map((cert, index) => {
+                  const ts = typeStyles[cert.type];
+                  return (
+                    <motion.div key={index} variants={item}>
+                      <Card>
+                        <article className="relative w-full h-full p-4 md:p-6 pb-14 md:pb-16">
+                          {/* Top row: year + issuer + type badge */}
+                          <div className="flex items-start justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border uppercase tracking-wider ${ts.classes}`}
+                              >
+                                {ts.label}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1.5 text-zinc-500 text-xs">
+                              <Award className="w-3.5 h-3.5" />
+                              {cert.issuer}
+                            </div>
+                          </div>
 
-                  <div className="absolute bottom-4 md:bottom-8 left-4 right-4 md:left-8 md:right-8 flex justify-between items-center">
-                    <Link
-                      href={cert.link}
-                      target="_blank"
-                      className="text-zinc-200 hover:text-zinc-50 text-sm flex items-center gap-2"
-                    >
-                      View Certificate <span aria-hidden="true">&rarr;</span>
-                    </Link>
-                    {cert.verifyUrl && (
-                      <Link
-                        href={cert.verifyUrl}
-                        target="_blank"
-                        className="flex items-center gap-1.5 px-3 py-1 bg-green-500/10 text-green-400 text-xs font-medium rounded-full border border-green-500/20 hover:bg-green-500/20 transition-colors"
-                      >
-                        <CheckCircle className="w-3.5 h-3.5" />
-                        Verify Badge
-                      </Link>
-                    )}
-                  </div>
-                </article>
-              </Card>
+                          <Link
+                            href={cert.link}
+                            target="_blank"
+                            className="block group mt-3"
+                          >
+                            <h2 className="text-base font-bold text-zinc-100 group-hover:text-white font-display leading-snug">
+                              {cert.title}
+                            </h2>
+                            <p className="mt-2 leading-6 text-zinc-400 group-hover:text-zinc-300 text-xs">
+                              {cert.description}
+                            </p>
+                          </Link>
+
+                          {/* Footer */}
+                          <div className="absolute bottom-3 md:bottom-5 left-4 right-4 md:left-6 md:right-6 flex justify-between items-center">
+                            <Link
+                              href={cert.link}
+                              target="_blank"
+                              className="text-zinc-400 hover:text-zinc-100 text-xs flex items-center gap-1 transition-colors"
+                            >
+                              View Certificate <span aria-hidden="true">&rarr;</span>
+                            </Link>
+                            {cert.verifyUrl && (
+                              <Link
+                                href={cert.verifyUrl}
+                                target="_blank"
+                                className="flex items-center gap-1 px-2.5 py-1 bg-green-500/10 text-green-400 text-[10px] font-medium rounded-full border border-green-500/20 hover:bg-green-500/20 transition-colors"
+                              >
+                                <CheckCircle className="w-3 h-3" />
+                                Verify
+                              </Link>
+                            )}
+                          </div>
+                        </article>
+                      </Card>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   );
