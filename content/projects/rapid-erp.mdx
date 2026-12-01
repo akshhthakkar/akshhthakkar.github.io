@@ -1,0 +1,63 @@
+---
+title: "Rapid ERP — Multi-Tenant Manufacturing ERP"
+description: "Multi-tenant manufacturing and supply-chain ERP with Sales, Purchasing, Inventory, Bill of Materials (BoM), Work Centers, Audit Trail, and MRP-ready procurement automation."
+date: 2026-06-19
+url: https://odoo-rapid-erp.vercel.app/
+repository: akshhthakkar/odoo_Rapid-ERP
+published: true
+tags: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Tailwind CSS"]
+---
+
+**Rapid ERP** is a multi-tenant manufacturing and supply-chain Enterprise Resource Planning platform designed to unify product catalogs, customers, vendors, Bills of Materials (BoM), work centers, sales, purchasing, inventory ledgers, and audit logging.
+
+---
+
+## Overview
+
+Rapid ERP models real-world manufacturing and order-fulfillment workflows where sales, procurement, production, and stock movement stay tightly synchronized under strict multi-tenant isolation.
+
+---
+
+## Supply Chain & Manufacturing Flow
+
+```text
+Sales Order Created
+        ↓
+  Stock Available?
+   ├─→ Yes: Reserve Stock → Deliver Product → Stock Ledger Out
+   └─→ No (Procure on Demand):
+         ├─→ Purchase: Auto-generate Purchase Order → Receive Goods → Stock Ledger In
+         └─→ Manufacture: Auto-generate Manufacturing Order → Fetch BoM
+                 → Reserve Components → Work Orders (Assembly → Painting → Packing)
+                 → Consume Raw Materials & Stock Finished Goods
+```
+
+---
+
+## Core Modules & Capabilities
+
+### Multi-Tenancy & Role-Based Access Control
+- **Tenant Isolation**: Every core entity (users, products, sales, purchases, inventory, audit logs) is scoped by `tenantId` with cross-tenant access guards.
+- **User Administration & RBAC**: Self-serve company onboarding plus admin invite workflows across `ADMIN`, `BUSINESS_OWNER`, `SALES_USER`, `PURCHASE_USER`, `MANUFACTURING_USER`, and `INVENTORY_MANAGER` roles.
+
+### Product Catalog & Procurement Rules
+- Tenant-scoped SKU management, cost/selling pricing, categories, and multi-supplier vendor pricing matrices.
+- Configurable `procureOnDemand` rules binding products to either automated **Purchase** or **Manufacturing** procurement.
+
+### Sales, Purchasing & Manufacturing
+- **Sales Orders**: Draft creation, order confirmation with stock reservation or MTO (Make-to-Order) trigger, delivery fulfillment, and cancellation with reservation release.
+- **Purchase Orders**: Draft → `SENT` confirmation, partial/multi-receipt goods receiving with cost price updates and automatic stock increases.
+- **Bill of Materials & Work Centers**: Define multi-component BoMs and work center routing (`Assembly`, `Painting`, `Packing`) to run manufacturing orders from raw material consumption to finished goods stock.
+
+### Stock Ledger, Audit Trail & Dashboard
+- Transactional inventory updates backed by a unified stock ledger and immutable audit logs across sales, purchasing, and manufacturing events.
+- Operational dashboard surfacing sales orders, pending deliveries, purchase orders, manufacturing orders, low-stock alerts, and inventory status.
+
+---
+
+## Tech Stack
+
+- **Frontend**: React, Vite, Tailwind CSS, Lenis smooth scroll
+- **Backend**: Node.js, Express.js, JWT authentication, bcryptjs, Brevo SMTP
+- **Database**: PostgreSQL with Prisma ORM
+- **Deployment**: Vercel (Frontend), Render (Backend Blueprint)

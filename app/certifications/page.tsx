@@ -29,6 +29,15 @@ const certifications: {
   type: CertType;
 }[] = [
   {
+    title: "Introduction to Internet of Things (Elite + Silver)",
+    issuer: "NPTEL · IIT Kharagpur",
+    description:
+      "Completed the 12-week NPTEL certification course (Jul–Oct 2026) with an 82% consolidated score (25/25 online assignments, 57/75 proctored exam) across 82,864 candidates.",
+    link: "/images/NPTEL_IoT.pdf",
+    date: "2026",
+    type: "certification",
+  },
+  {
     title: "Certified Application Developer (CAD)",
     issuer: "ServiceNow",
     description:
@@ -243,12 +252,12 @@ export default function CertificationsPage() {
     <div className="relative pb-16 min-h-screen overflow-hidden">
       <Navigation />
 
-      <div className="px-6 pt-20 mx-auto space-y-8 max-w-7xl lg:px-8 md:space-y-16 md:pt-24 lg:pt-32">
+      <div className="px-4 sm:px-6 pt-24 mx-auto space-y-8 max-w-7xl lg:px-8 md:space-y-16 md:pt-28 lg:pt-32">
         <div className="max-w-2xl mx-auto lg:mx-0">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
+          <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
             Certifications
           </h2>
-          <p className="mt-4 text-zinc-400">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-zinc-400">
             A timeline of my learning journey, achievements, and recognitions.
           </p>
         </div>
@@ -287,39 +296,41 @@ export default function CertificationsPage() {
                 {groupedByYear[year].map((cert, index) => {
                   const ts = typeStyles[cert.type];
                   return (
-                    <motion.div key={index} variants={item}>
+                    <motion.div key={index} variants={item} className="h-full">
                       <Card>
-                        <article className="relative w-full h-full p-4 md:p-6 pb-14 md:pb-16">
-                          {/* Top row: year + issuer + type badge */}
-                          <div className="flex items-start justify-between gap-2 flex-wrap">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border uppercase tracking-wider ${ts.classes}`}
-                              >
-                                {ts.label}
-                              </span>
+                        <article className="relative flex flex-col justify-between gap-4 w-full h-full p-5 md:p-6">
+                          <div>
+                            {/* Top row: year + issuer + type badge */}
+                            <div className="flex items-start justify-between gap-2 flex-wrap">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border uppercase tracking-wider ${ts.classes}`}
+                                >
+                                  {ts.label}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1.5 text-zinc-500 text-xs">
+                                <Award className="w-3.5 h-3.5" />
+                                {cert.issuer}
+                              </div>
                             </div>
-                            <div className="flex items-center gap-1.5 text-zinc-500 text-xs">
-                              <Award className="w-3.5 h-3.5" />
-                              {cert.issuer}
-                            </div>
+
+                            <Link
+                              href={cert.link}
+                              target="_blank"
+                              className="block group mt-3"
+                            >
+                              <h2 className="text-base font-bold text-zinc-100 group-hover:text-white font-display leading-snug">
+                                {cert.title}
+                              </h2>
+                              <p className="mt-2 leading-6 text-zinc-400 group-hover:text-zinc-300 text-xs">
+                                {cert.description}
+                              </p>
+                            </Link>
                           </div>
 
-                          <Link
-                            href={cert.link}
-                            target="_blank"
-                            className="block group mt-3"
-                          >
-                            <h2 className="text-base font-bold text-zinc-100 group-hover:text-white font-display leading-snug">
-                              {cert.title}
-                            </h2>
-                            <p className="mt-2 leading-6 text-zinc-400 group-hover:text-zinc-300 text-xs">
-                              {cert.description}
-                            </p>
-                          </Link>
-
                           {/* Footer */}
-                          <div className="absolute bottom-3 md:bottom-5 left-4 right-4 md:left-6 md:right-6 flex justify-between items-center">
+                          <div className="flex justify-between items-center pt-3 border-t border-zinc-800/60">
                             <Link
                               href={cert.link}
                               target="_blank"

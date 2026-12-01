@@ -1,0 +1,84 @@
+---
+title: "Pay365 — HR & Payroll Platform"
+description: "Integrated HR & Payroll platform for employee management, attendance, leave, salary rules, payroll processing, payslips, PDF generation, email delivery, and real-time analytics."
+date: 2026-10-14
+url: https://pay365.vercel.app/
+repository: akshhthakkar/Pay365
+published: true
+tags: ["React", "Express", "PostgreSQL", "Prisma", "Redux Toolkit", "Docker"]
+---
+
+**Pay365** is an integrated HR & Payroll Operations platform that connects the entire employee-to-payslip lifecycle into a single operational flow — from employee master records and period contracts to attendance, leave balances, rule-driven payroll computation, PDF payslips, and bulk email delivery.
+
+---
+
+## Overview
+
+Basic HR tools treat employees, attendance, leave, and salary as isolated records. In practice, payroll depends on all of them together:
+
+- Payroll must resolve the **contract active during the pay period**
+- Worked hours come from an **assigned weekly working schedule** and attendance logs
+- Leave balances depend on **allocations and approved requests**
+- Salary rules must compute **explainable, line-by-line payslips**
+
+Pay365 connects these modules end-to-end with strict role-based access control and live operational analytics.
+
+---
+
+## Architecture
+
+Pay365 uses a 3-tier architecture with a strictly isolated, pure in-process payroll calculation engine:
+
+```text
+React 19 SPA (Vite · SCSS · Redux Toolkit · React Query)
+        ↓  REST /api/v1 (Cookie Session + RBAC)
+Node.js + Express 5 (ES Modules)
+        ├─→ HR & Payroll Modules (Employees, Contracts, Schedules, Attendance, Time Off, Payruns)
+        ├─→ Pure Payroll Engine (Sequenced Rule Executor + Recursive-Descent Formula DSL)
+        ├─→ PDFKit (Printable Payslips) + Nodemailer (Bulk Email Delivery)
+        └─→ PostgreSQL 16 (20 tables via Prisma ORM)
+```
+
+**Core invariants:**
+- The calculation engine consists of pure functions with zero DB or HTTP I/O — identical inputs always yield identical outputs.
+- All workflow state transitions, approvals, and payroll finalizations are validated server-side and recorded in an immutable audit trail.
+
+---
+
+## Key Features
+
+### Employee Master & Contracts
+- Kanban, list, and detail views with department, manager, schedule, and job context.
+- Historical contract management with period-based resolution (`start_date ≤ period_end` and `end_date ≥ period_start`) and overlapping active contract rejection.
+
+### Working Schedules, Attendance & Time Off
+- Weekly schedule patterns with auto-computed weekly hours.
+- Check-in/check-out attendance tracking with worked-hour calculation, status inference (`Present`, `Late`, `Missing Checkout`), and audited HR corrections.
+- Configurable leave types, allocation lifecycle with approvals, and automatic balance deduction on request approval.
+
+### Sequenced Payroll Engine & Formula DSL
+- Sequenced salary rules supporting **Fixed**, **Percentage**, and **Formula** computation types where later rules can reference earlier rule codes (`BASIC`, `HRA`, `GROSS`, `PF`, `TAX`, `NET`).
+- Custom handwritten tokenizer and recursive-descent parser enforcing a safe grammar whitelist (arithmetic, comparisons, logical operators, ternaries — no `eval` or `new Function`), backed by `decimal.js` precision.
+
+### Payruns, Warnings & Payslip Delivery
+- Two-step Payrun Wizard (structure + pay period → employee selection → batch compute).
+- Pre-validation payroll warnings surfaced before finalization (missing bank details, duplicate payslips, missing or ambiguous contracts).
+- Itemized payslip breakdowns, printable PDF generation (`pdfkit`), and bulk email delivery (`nodemailer`).
+- Live operations dashboard (`Recharts`) for salary cost by department, monthly net trends, and attendance/leave summaries.
+
+---
+
+## Security & Testing
+
+- **Authentication & RBAC**: Stateful `express-session` backed by PostgreSQL (`httpOnly`, `SameSite=lax`), bcrypt password hashing, session regeneration on login, and 5 role tiers enforced across API routes and UI views.
+- **Validation & Safety**: Zod schema validation on all endpoints, parameterized Prisma queries, rate-limited authentication, and masked bank account numbers in UI and logs.
+- **Automated Tests**: Pure engine unit tests (`Vitest`), service unit tests, and endpoint integration tests (`Supertest`) covering period-contract resolution, leave math, payroll rules, and RBAC `403` enforcement.
+
+---
+
+## Tech Stack
+
+- **Frontend**: React 19, Vite, JavaScript (JSX), SCSS, Redux Toolkit, TanStack React Query, React Hook Form, Zod, Recharts
+- **Backend**: Node.js, Express 5, Prisma ORM, PostgreSQL 16, Swagger / OpenAPI 3.0
+- **Payroll & Documents**: Pure in-process formula engine, `decimal.js`, `pdfkit`, `nodemailer`
+- **Testing & Infra**: Vitest, Supertest, Docker Compose

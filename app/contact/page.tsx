@@ -98,12 +98,12 @@ export default function ContactPage() {
       />
 
       {/* Social Cards Section */}
-      <div className="container flex items-center justify-center px-4 mx-auto pt-32 pb-16">
+      <div className="container flex items-center justify-center px-4 mx-auto pt-24 sm:pt-32 pb-12 sm:pb-16">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="grid w-full grid-cols-1 gap-8 mx-auto sm:grid-cols-2 lg:grid-cols-4 lg:gap-16"
+          className="grid w-full grid-cols-1 gap-6 sm:gap-8 mx-auto sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
         >
           {socials.map((s) => (
             <SocialCard key={s.label} s={s} itemVariants={item} />
@@ -216,7 +216,7 @@ function SocialCard({ s, itemVariants }: { s: any; itemVariants: any }) {
           href={s.href}
           target="_blank"
           onClick={handleClick}
-          className="p-4 relative flex flex-col items-center gap-4 duration-700 group md:gap-8 md:py-24 lg:pb-48 md:px-10"
+          className="p-6 relative flex flex-col items-center gap-4 duration-700 group md:gap-8 md:py-24 lg:pb-48 md:px-10"
         >
           <span
             className="absolute w-px h-2/3 bg-gradient-to-b from-zinc-500 via-zinc-500/50 to-transparent"

@@ -1,0 +1,68 @@
+---
+title: "Shift — Fleet & Transport Operations"
+description: "Digital transport operations platform for managing fleets, drivers, trip dispatch, maintenance workflows, fuel logs, expense tracking, and vehicle ROI analytics."
+date: 2026-07-12
+url: https://shift-transport.vercel.app/
+repository: akshhthakkar/transit-ops-odoo
+published: true
+tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Express"]
+---
+
+**Shift** is a full-stack fleet and transport operations platform built to replace fragmented spreadsheets and manual dispatch coordination with a real-time operational hub that automatically enforces safety, compliance, and capacity rules.
+
+---
+
+## Overview
+
+Transport teams often struggle with untracked fuel and maintenance costs, low vehicle utilization, and compliance risks such as dispatching vehicles currently in repair or assigning trips to drivers with expired licenses.
+
+Shift centralizes vehicles, drivers, trip lifecycles, maintenance logs, fuel records, and expenses into one system with automated state transitions and live ROI analytics.
+
+---
+
+## Workflow & Architecture
+
+```text
+Next.js 15 App Router + React 19 (TypeScript · Tailwind CSS 4 · Shadcn UI · Zustand)
+        ↓  REST API
+Express.js Backend + Prisma ORM
+        └─→ PostgreSQL (Users, Vehicles, Drivers, Trips, Maintenance, Fuel, Expenses, Audits)
+```
+
+```text
+Fleet Manager
+  ├─→ Register Vehicles & Drivers
+  ├─→ Dispatch Trip (Draft → Dispatched → Completed)
+  │       ├─→ Fuel Logs
+  │       └─→ Trip Expenses & Tolls
+  └─→ Maintenance Logs (Auto-marks Vehicle "In Shop")
+```
+
+---
+
+## Key Features & Automated Rules
+
+### Vehicle Registry & Driver Compliance
+- Unique vehicle registration tracking, load capacity limits, acquisition costs, and odometer logs.
+- Driver profile management with license numbers, expiry monitoring, and safety status tracking.
+
+### Rule-Enforced Trip Dispatch
+- **Dispatch Availability Guards**: Blocks dispatching vehicles marked `Retired` or `In Shop`, and blocks drivers with expired licenses or `Suspended` status.
+- **Exclusive Assignment**: Prevents concurrent trip assignment to vehicles or drivers already `On Trip`.
+- **Cargo Capacity Validation**: Rejects trips whose cargo weight exceeds the vehicle's maximum load capacity.
+- **Automatic State Transitions**: Dispatching marks both driver and vehicle `On Trip`; completing or canceling restores them to `Available`.
+
+### Maintenance, Fuel & Expense Tracking
+- Opening a maintenance log automatically moves a vehicle to `In Shop` (removing it from dispatch); closing maintenance restores it to `Available`.
+- Tracks fuel consumption (`liters` and cost) per trip/vehicle alongside tolls and operational expenses.
+
+### Live Analytics & Audit Logs
+- Real-time KPIs for **Fleet Utilization**, **Active Trips**, **Fuel Efficiency**, and **Vehicle ROI** (`(Revenue - Fuel Cost - Maintenance Cost) / Acquisition Cost`).
+- Immutable activity audit logs and role-based access control for Fleet Managers, Drivers, and Financial Analysts.
+
+---
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Shadcn UI (Radix), Zustand, React Hook Form, Zod, Recharts, TanStack Table
+- **Backend**: Express.js, Prisma ORM, PostgreSQL, JWT, bcryptjs

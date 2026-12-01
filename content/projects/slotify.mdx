@@ -1,0 +1,69 @@
+---
+title: "Slotify — Appointment Booking Platform"
+description: "Multi-tenant appointment scheduling platform with atomic concurrency locking (zero double bookings), immutable snapshot pricing, and 2-way Google & Apple Calendar synchronization."
+date: 2026-10-10
+url: https://slotify-appointments.vercel.app/
+repository: akshhthakkar/Slotify
+published: true
+tags: ["React", "Node.js", "Express", "MongoDB", "Google OAuth", "Brevo"]
+---
+
+**Slotify** is a multi-tenant appointment booking and real-time scheduling platform built as our Final Year Major Capstone Project (**Group CSE_182**) at **Parul University**. It solves real-world scheduling edge cases including simultaneous booking race conditions, historical rate changes, and cross-platform calendar synchronization.
+
+---
+
+## Overview
+
+Multi-staff service businesses (clinics, salons, consulting practices) often face double-booking race conditions during concurrent checkout requests, inconsistent historical revenue reports when prices change, and manual calendar follow-ups.
+
+Slotify addresses this with a **concurrency-safe live slot engine**, **immutable booking price snapshots**, **RFC-5545 calendar sync**, and dedicated portals for customers, staff specialists, and business admins.
+
+---
+
+## Architecture
+
+```text
+React 18 + Vite SPA (Vercel)
+        ↓  HTTPS REST API
+Express.js API Server (Render)
+        ├─→ Auth Module (JWT + Passport Google OAuth 2.0)
+        ├─→ Real-Time Slot Engine → MongoDB Atlas (Compound Partial Unique Index)
+        ├─→ Calendar Sync (Google Calendar + RFC-5545 iCal .ics feeds)
+        ├─→ Brevo Transactional Email Engine + Node-Cron Reminders
+        └─→ Cloudinary Media Storage
+```
+
+---
+
+## Core Engineering Highlights
+
+### 1. Concurrency-Safe Live Slot Engine (Zero Double Bookings)
+- Enforces atomic booking locks at the database layer using MongoDB compound partial unique indexes across `businessId`, `staffId`, `appointmentDate`, and `startTime`.
+- Dynamically computes open time slots from business operating hours, specialist shifts, breaks, service durations (15m to 3h), and configurable buffer windows (5m to 60m).
+
+### 2. Immutable Snapshot Pricing
+- Confirmed bookings persist an immutable snapshot of the service name, duration, specialist attribution, and price (`₹ INR`).
+- Future service catalog or rate updates never corrupt historical customer receipts or business revenue analytics.
+
+### 3. 2-Way Google & Apple Calendar Sync
+- One-click Google Calendar event creation on booking confirmation and email receipts.
+- Standards-compliant RFC-5545 `.ics` attachments (`METHOD:REQUEST`) for Apple, Google, and Outlook calendars, keeping reschedules and cancellations in sync.
+
+### 4. Multi-Role Portals & Walk-In Mode
+- **Customer Portal**: ReDoS-safe business/service discovery, live slot selection, rescheduling, cancellations, and verified post-visit reviews.
+- **Staff Specialist Portal**: Daily appointment agenda, status workflow (`Confirmed` → `Checked-In` → `Completed` / `No-Show`), availability exceptions, and personal ratings.
+- **Business Admin & Walk-In Mode**: Staff roster management, vacation blackouts, revenue analytics, and fast reception walk-in booking.
+
+### 5. Transactional Email & Security
+- Automated confirmation, reminder, cancellation, and review-invitation emails via **Brevo** and `node-cron`.
+- Protected with `Helmet`, `express-mongo-sanitize`, strict production CORS whitelists, ReDoS regex escaping, and tenant-scoped authorization guards.
+
+---
+
+## Tech Stack
+
+- **Frontend**: React 18, Vite, Tailwind CSS, React Router v6, Axios, Lucide React
+- **Backend**: Node.js, Express.js, Mongoose, Passport.js (Google OAuth 2.0), JWT, `node-cron`
+- **Database & Storage**: MongoDB Atlas, Cloudinary
+- **Integrations**: Brevo Transactional Email API, RFC-5545 iCalendar, Google Calendar
+- **Deployment**: Vercel (Frontend), Render (Backend API)

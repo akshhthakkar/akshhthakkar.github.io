@@ -32,11 +32,11 @@ export default function Home() {
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden bg-gradient-to-tl from-black via-zinc-600/20 to-black duration-1000">
       {/* Navigation - Fades in after intro */}
       <nav
-        className={`my-8 w-full z-20 transition-opacity duration-1000 ${
+        className={`my-6 sm:my-8 w-full z-20 transition-opacity duration-1000 ${
           introFinished ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
-        <ul className="flex items-center justify-center gap-6">
+        <ul className="flex items-center justify-center gap-5 sm:gap-6">
           {navigation.map((item) => (
             <li key={item.href}>
               <Link
@@ -52,7 +52,7 @@ export default function Home() {
 
       {/* Main Layout Container */}
       <main
-        className={`flex-1 flex w-full max-w-7xl mx-auto z-10 py-12 px-6 md:px-12 transition-all duration-1000 ease-in-out
+        className={`flex-1 flex w-full max-w-7xl mx-auto z-10 py-8 sm:py-12 px-5 sm:px-6 md:px-12 transition-all duration-1000 ease-in-out
         ${
           introFinished
             ? "flex-col-reverse md:flex-row items-center justify-center gap-8 md:gap-16"
@@ -183,10 +183,10 @@ export default function Home() {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: shouldSkipAnimation ? 0 : 1.0 }}
-              className="w-full md:w-1/2 flex justify-center md:justify-end h-[400px] md:h-[500px] items-end pb-8"
+              className="w-full md:w-1/2 flex justify-center md:justify-end h-[340px] sm:h-[400px] md:h-[500px] items-end pb-4 sm:pb-8"
             >
-              <div className="flex flex-col items-center gap-6">
-                <div className="relative w-72 h-72 md:w-96 md:h-96">
+              <div className="flex flex-col items-center gap-5 sm:gap-6">
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-96 md:h-96">
                   {/* Glow ring */}
                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-zinc-600/40 via-zinc-500/20 to-transparent blur-xl scale-110 pointer-events-none z-0" />
 

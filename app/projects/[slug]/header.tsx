@@ -73,8 +73,8 @@ export const Header: React.FC<Props> = ({ project, views: initialViews }) => {
             : "bg-zinc-900/80  border-zinc-800 lg:border-transparent"
         }`}
       >
-        <div className="container flex flex-row-reverse items-center justify-between p-6 mx-auto">
-          <div className="flex justify-between gap-8">
+        <div className="container flex flex-row-reverse items-center justify-between px-4 py-4 sm:p-6 mx-auto">
+          <div className="flex justify-between gap-5 sm:gap-8">
             <span
               title="View counter for this page"
               className={`duration-200 hover:font-medium flex items-center gap-1 ${
@@ -120,7 +120,7 @@ export const Header: React.FC<Props> = ({ project, views: initialViews }) => {
           </Link>
         </div>
       </div>
-      <div className="container mx-auto relative isolate overflow-hidden py-24 sm:py-32">
+      <div className="container mx-auto relative isolate overflow-hidden pt-28 pb-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8 text-center flex flex-col items-center">
           <div className="mx-auto max-w-2xl lg:mx-0">
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl font-display">
