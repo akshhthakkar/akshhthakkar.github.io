@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/wallpapers/:path*",
-      "destination": "https://wallpaperverse.akshthakkar.me/:path*",
+      "destination": "https://wallpaperverse.akshthakkar.tech/:path*",
       "permanent": true
     },
     {
       "source": "/wallpapers",
-      "destination": "https://wallpaperverse.akshthakkar.me/",
+      "destination": "https://wallpaperverse.akshthakkar.tech/",
       "permanent": true
     }
   ]

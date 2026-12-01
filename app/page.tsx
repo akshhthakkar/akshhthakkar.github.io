@@ -323,7 +323,7 @@ export default function Home() {
                 which led me to build{" "}
                 <Link
                   target="_blank"
-                  href="https://wallpaperverse.akshthakkar.me"
+                  href="https://wallpaperverse.akshthakkar.tech/"
                   className="text-zinc-100 underline decoration-zinc-500 underline-offset-4 hover:decoration-zinc-100 transition-colors"
                 >
                   WallpaperVerse
