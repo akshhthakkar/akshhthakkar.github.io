@@ -28,158 +28,158 @@ const certifications: {
   verifyUrl?: string;
   type: CertType;
 }[] = [
-  {
-    title: "Introduction to Internet of Things (Elite + Silver)",
-    issuer: "NPTEL · IIT Kharagpur",
-    description:
-      "Completed the 12-week NPTEL certification course (Jul–Oct 2026) with an 82% consolidated score (25/25 online assignments, 57/75 proctored exam) across 82,864 candidates.",
-    link: "/images/NPTEL_IoT.pdf",
-    date: "2026",
-    type: "certification",
-  },
-  {
-    title: "Certified Application Developer (CAD)",
-    issuer: "ServiceNow",
-    description:
-      "Certified to build and ship apps on the ServiceNow platform — custom data models, UIs, scripted business logic, security controls, and third-party integrations.",
-    link: "/images/ServiceNow_CAD.pdf",
-    date: "2026",
-    verifyUrl:
-      "https://www.credly.com/badges/2eb90a55-541b-4879-954c-148f3cee638c/public_url",
-    type: "certification",
-  },
-  {
-    title: "Certified System Administrator (CSA)",
-    issuer: "ServiceNow",
-    description:
-      "Certified to administer and maintain the ServiceNow platform — app configuration, database management, workflow automation, self-service portals, and system integrations.",
-    link: "/images/ServiceNow_CSA.pdf",
-    date: "2026",
-    verifyUrl:
-      "https://www.credly.com/badges/8839b902-5ae7-4a06-b358-879ebf0c5838/public_url",
-    type: "certification",
-  },
-  {
-    title: "Software Engineering Job Simulation",
-    issuer: "Forage",
-    description:
-      "Completed JPMorganChase's Software Engineering Job Simulation on Forage with hands-on experience in Kafka, Spring Boot microservices, REST APIs, JPA, and testing.",
-    link: "/images/JP Morgan Chase.pdf",
-    date: "2026",
-    type: "simulation",
-  },
-  {
-    title: "Vibe Hack 2.0",
-    issuer: "Hack With India",
-    description:
-      "Secured a position among the Top 5,000 teams out of 25,000 at BuildWithIndia Vibe Hack 2.0 Hackathon, demonstrating strong problem-solving, teamwork, and real-world tech skills.",
-    link: "/images/Devnovate.pdf",
-    date: "2026",
-    type: "hackathon",
-  },
-  {
-    title: "AWS Solutions Architecture Job Simulation",
-    issuer: "Forage",
-    description:
-      "Completed an AWS Solutions Architecture job simulation focused on designing scalable, highly available cloud architectures.",
-    link: "/images/Solutions Architecture Job Simulation.pdf",
-    date: "2026",
-    type: "simulation",
-  },
-  {
-    title: "AWS Cloud Foundations",
-    issuer: "AWS",
-    description:
-      "AWS Cloud Foundations certification covering core cloud concepts and foundational AWS services",
-    link: "/images/AWS_Academy_Graduate_Cloud_Foundations.pdf",
-    date: "2025",
-    verifyUrl:
-      "https://www.credly.com/badges/5ed2f142-4ae8-46dd-9ac2-c9b13962cf1d",
-    type: "certification",
-  },
-  {
-    title: "Diploma in Computer Engineering",
-    issuer: "Silver Oak University",
-    description: "Completed Diploma in Computer Engineering with 10 CGPA.",
-    link: "/images/Diploma Certificate .pdf",
-    date: "2024",
-    type: "education",
-  },
-  {
-    title: "Smart Coder (DSA)",
-    issuer: "Smart Interviews",
-    description:
-      "Data Structures and Algorithms training in 40 Day Impact course.",
-    link: "/images/Smart Interviews Certificate.pdf",
-    date: "2025",
-    type: "training",
-  },
-  {
-    title: "Listening Skills Finalist",
-    issuer: "Global Fun Fest",
-    description: "Finalist in the Listening Skills event at Global Fun Fest",
-    link: "/images/Listening.pdf",
-    date: "2024",
-    type: "award",
-  },
-  {
-    title: "MERN Stack Internship",
-    issuer: "One Technologies",
-    description: "6-month internship delivering a full-stack web application.",
-    link: "/images/OneTechnologies.pdf",
-    date: "2024",
-    type: "internship",
-  },
-  {
-    title: "Ideathon Winner",
-    issuer: "Ideathon 2023",
-    description: "Secured 1st place in Ideathon competition leading a team.",
-    link: "/images/Ideathon.pdf",
-    date: "2023",
-    type: "award",
-  },
-  {
-    title: "Startup Incubation",
-    issuer: "Ignite",
-    description: "Startup idea incubated at Ignite, secured ₹2L funding.",
-    link: "/images/Startup Incubation.jpg",
-    date: "2023",
-    type: "startup",
-  },
-  {
-    title: "Ignite Internship",
-    issuer: "Ignite Incubation Centre",
-    description: "15-day internship working on startup idea validation.",
-    link: "/images/Ignite Internship Certificate .pdf",
-    date: "2023",
-    type: "internship",
-  },
-  {
-    title: "Computer Networks Workshop",
-    issuer: "Workshop",
-    description: "Hands-on experience in Computer Networks.",
-    link: "/images/CN Workshop.pdf",
-    date: "2023",
-    type: "workshop",
-  },
-  {
-    title: "Python Programming",
-    issuer: "C-DAC",
-    description: "Completed 100+ hours of training in python with A+ grade.",
-    link: "/images/Python - A.pdf",
-    date: "2023",
-    type: "training",
-  },
-  {
-    title: "Multilingual Programming",
-    issuer: "C-DAC",
-    description:
-      "C, C++, Java, JS, HTML, CSS course (144+ hours) with A grade.",
-    link: "/images/Multilingual.pdf",
-    date: "2022",
-    type: "training",
-  },
-];
+    {
+      title: "NPTEL: Introduction to Internet of Things (Elite Silver)",
+      issuer: "NPTEL · IIT Kharagpur",
+      description:
+        "Completed the 12-week NPTEL certification course (Jul–Oct 2026) with an 82% consolidated score (25/25 online assignments, 57/75 proctored exam) across 82,864 candidates.",
+      link: "/images/NPTEL_IoT.pdf",
+      date: "2026",
+      type: "certification",
+    },
+    {
+      title: "Certified Application Developer (CAD)",
+      issuer: "ServiceNow",
+      description:
+        "Certified to build and ship apps on the ServiceNow platform — custom data models, UIs, scripted business logic, security controls, and third-party integrations.",
+      link: "/images/ServiceNow_CAD.pdf",
+      date: "2026",
+      verifyUrl:
+        "https://www.credly.com/badges/2eb90a55-541b-4879-954c-148f3cee638c/public_url",
+      type: "certification",
+    },
+    {
+      title: "Certified System Administrator (CSA)",
+      issuer: "ServiceNow",
+      description:
+        "Certified to administer and maintain the ServiceNow platform — app configuration, database management, workflow automation, self-service portals, and system integrations.",
+      link: "/images/ServiceNow_CSA.pdf",
+      date: "2026",
+      verifyUrl:
+        "https://www.credly.com/badges/8839b902-5ae7-4a06-b358-879ebf0c5838/public_url",
+      type: "certification",
+    },
+    {
+      title: "Software Engineering Job Simulation",
+      issuer: "Forage",
+      description:
+        "Completed JPMorganChase's Software Engineering Job Simulation on Forage with hands-on experience in Kafka, Spring Boot microservices, REST APIs, JPA, and testing.",
+      link: "/images/JP Morgan Chase.pdf",
+      date: "2026",
+      type: "simulation",
+    },
+    {
+      title: "Vibe Hack 2.0",
+      issuer: "Hack With India",
+      description:
+        "Secured a position among the Top 5,000 teams out of 25,000 at BuildWithIndia Vibe Hack 2.0 Hackathon, demonstrating strong problem-solving, teamwork, and real-world tech skills.",
+      link: "/images/Devnovate.pdf",
+      date: "2026",
+      type: "hackathon",
+    },
+    {
+      title: "AWS Solutions Architecture Job Simulation",
+      issuer: "Forage",
+      description:
+        "Completed an AWS Solutions Architecture job simulation focused on designing scalable, highly available cloud architectures.",
+      link: "/images/Solutions Architecture Job Simulation.pdf",
+      date: "2026",
+      type: "simulation",
+    },
+    {
+      title: "AWS Cloud Foundations",
+      issuer: "AWS",
+      description:
+        "AWS Cloud Foundations certification covering core cloud concepts and foundational AWS services",
+      link: "/images/AWS_Academy_Graduate_Cloud_Foundations.pdf",
+      date: "2025",
+      verifyUrl:
+        "https://www.credly.com/badges/5ed2f142-4ae8-46dd-9ac2-c9b13962cf1d",
+      type: "certification",
+    },
+    {
+      title: "Diploma in Computer Engineering",
+      issuer: "Silver Oak University",
+      description: "Completed Diploma in Computer Engineering with 10 CGPA.",
+      link: "/images/Diploma Certificate .pdf",
+      date: "2024",
+      type: "education",
+    },
+    {
+      title: "Smart Coder (DSA)",
+      issuer: "Smart Interviews",
+      description:
+        "Data Structures and Algorithms training in 40 Day Impact course.",
+      link: "/images/Smart Interviews Certificate.pdf",
+      date: "2025",
+      type: "training",
+    },
+    {
+      title: "Listening Skills Finalist",
+      issuer: "Global Fun Fest",
+      description: "Finalist in the Listening Skills event at Global Fun Fest",
+      link: "/images/Listening.pdf",
+      date: "2024",
+      type: "award",
+    },
+    {
+      title: "MERN Stack Internship",
+      issuer: "One Technologies",
+      description: "6-month internship delivering a full-stack web application.",
+      link: "/images/OneTechnologies.pdf",
+      date: "2024",
+      type: "internship",
+    },
+    {
+      title: "Ideathon Winner",
+      issuer: "Ideathon 2023",
+      description: "Secured 1st place in Ideathon competition leading a team.",
+      link: "/images/Ideathon.pdf",
+      date: "2023",
+      type: "award",
+    },
+    {
+      title: "Startup Incubation",
+      issuer: "Ignite",
+      description: "Startup idea incubated at Ignite, secured ₹2L funding.",
+      link: "/images/Startup Incubation.jpg",
+      date: "2023",
+      type: "startup",
+    },
+    {
+      title: "Ignite Internship",
+      issuer: "Ignite Incubation Centre",
+      description: "15-day internship working on startup idea validation.",
+      link: "/images/Ignite Internship Certificate .pdf",
+      date: "2023",
+      type: "internship",
+    },
+    {
+      title: "Computer Networks Workshop",
+      issuer: "Workshop",
+      description: "Hands-on experience in Computer Networks.",
+      link: "/images/CN Workshop.pdf",
+      date: "2023",
+      type: "workshop",
+    },
+    {
+      title: "Python Programming",
+      issuer: "C-DAC",
+      description: "Completed 100+ hours of training in python with A+ grade.",
+      link: "/images/Python - A.pdf",
+      date: "2023",
+      type: "training",
+    },
+    {
+      title: "Multilingual Programming",
+      issuer: "C-DAC",
+      description:
+        "C, C++, Java, JS, HTML, CSS course (144+ hours) with A grade.",
+      link: "/images/Multilingual.pdf",
+      date: "2022",
+      type: "training",
+    },
+  ];
 
 const typeStyles: Record<CertType, { label: string; classes: string }> = {
   simulation: {
