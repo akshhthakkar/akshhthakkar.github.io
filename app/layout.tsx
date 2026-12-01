@@ -4,6 +4,7 @@ import LocalFont from "next/font/local";
 import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 import BackgroundParticles from "./components/background-particles";
+import CustomCursor from "./components/custom-cursor";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://akshthakkar.tech"),
@@ -108,6 +109,7 @@ export default function RootLayout({
       >
         {children}
         <BackgroundParticles />
+        <CustomCursor />
         <Analytics />
       </body>
     </html>
