@@ -6,7 +6,7 @@ import { Analytics } from "./components/analytics";
 import BackgroundParticles from "./components/background-particles";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://akshthakkar.me"),
+  metadataBase: new URL("https://akshthakkar.tech"),
   title: {
     default: "Aksh Thakkar",
     template: "%s | Aksh Thakkar",
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     "Portfolio",
     "Software Engineer",
   ],
-  authors: [{ name: "Aksh Thakkar", url: "https://akshthakkar.me" }],
+  authors: [{ name: "Aksh Thakkar", url: "https://akshthakkar.tech" }],
   creator: "Aksh Thakkar",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://akshthakkar.me",
+    url: "https://akshthakkar.tech",
     title: "Aksh Thakkar",
     description:
       "Computer Engineering Student at Parul University • MERN Stack Developer • AI Enthusiast",

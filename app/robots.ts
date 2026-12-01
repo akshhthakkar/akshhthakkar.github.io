@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://akshthakkar.me/sitemap.xml",
+    sitemap: "https://akshthakkar.tech/sitemap.xml",
   };
 }

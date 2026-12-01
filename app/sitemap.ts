@@ -2,7 +2,7 @@ import { allProjects } from "contentlayer/generated";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://akshthakkar.me";
+  const baseUrl = "https://akshthakkar.tech";
 
   const projects = allProjects
     .filter((project) => project.published)
