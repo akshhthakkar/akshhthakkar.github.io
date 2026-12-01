@@ -12,14 +12,16 @@ export function useMousePosition(): MousePosition {
 	});
 
 	useEffect(() => {
-		const handleMouseMove = (event: MouseEvent) => {
+		const handlePointer = (event: PointerEvent) => {
 			setMousePosition({ x: event.clientX, y: event.clientY });
 		};
 
-		window.addEventListener("mousemove", handleMouseMove);
+		window.addEventListener("pointermove", handlePointer, { passive: true });
+		window.addEventListener("pointerdown", handlePointer, { passive: true });
 
 		return () => {
-			window.removeEventListener("mousemove", handleMouseMove);
+			window.removeEventListener("pointermove", handlePointer);
+			window.removeEventListener("pointerdown", handlePointer);
 		};
 	}, []);
 

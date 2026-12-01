@@ -25,11 +25,15 @@ export default function ProjectsPage() {
 
   const otherProjects = publishedProjects
     .filter((p) => p.slug !== "wizuality")
-    .sort(
-      (a, b) =>
+    .sort((a, b) => {
+      const aBuilding = a.status === "building" ? 1 : 0;
+      const bBuilding = b.status === "building" ? 1 : 0;
+      if (aBuilding !== bBuilding) return bBuilding - aBuilding;
+      return (
         new Date(b.date ?? Number.POSITIVE_INFINITY).getTime() -
         new Date(a.date ?? Number.POSITIVE_INFINITY).getTime()
-    );
+      );
+    });
 
   // Fetch view counts from Supabase
   useEffect(() => {
@@ -197,83 +201,113 @@ export default function ProjectsPage() {
             animate="show"
             className="grid grid-cols-1 gap-6 sm:gap-8 mx-auto lg:grid-cols-2"
           >
-            {otherProjects.map((project) => (
-              <motion.div key={project.slug} variants={item} className="h-full">
-                <Card>
-                  <Link href={`/projects/${project.slug}`} className="block h-full">
-                    <article className="relative flex flex-col justify-between gap-6 w-full h-full p-5 sm:p-6 md:p-8">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="text-xs text-zinc-400">
-                            {project.date ? (
-                              <time
-                                dateTime={new Date(project.date).toISOString()}
-                              >
-                                {Intl.DateTimeFormat("en-US", {
-                                  dateStyle: "medium",
-                                }).format(new Date(project.date))}
-                              </time>
-                            ) : (
-                              <span>SOON</span>
-                            )}
+            {otherProjects.map((project) => {
+              const isBuilding = project.status === "building";
+              return (
+                <motion.div key={project.slug} variants={item} className="h-full">
+                  <Card>
+                    <Link href={`/projects/${project.slug}`} className="block h-full">
+                      <article className="relative flex flex-col justify-between gap-6 w-full h-full p-5 sm:p-6 md:p-8">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <div className="text-xs text-zinc-400">
+                              {project.date ? (
+                                <span className="flex items-center gap-1.5">
+                                  <time
+                                    dateTime={new Date(project.date).toISOString()}
+                                  >
+                                    {Intl.DateTimeFormat("en-US", {
+                                      dateStyle: "medium",
+                                    }).format(new Date(project.date))}
+                                  </time>
+                                  {isBuilding && (
+                                    <span className="text-zinc-500">– Present</span>
+                                  )}
+                                </span>
+                              ) : (
+                                <span>SOON</span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="text-zinc-500 text-xs flex items-center gap-1">
+                                <Eye className="w-4 h-4" />
+                                {Intl.NumberFormat("en-US", {
+                                  notation: "compact",
+                                }).format(views[project.slug] || 0)}
+                              </span>
+                              {isBuilding ? (
+                                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                  Currently Building
+                                </span>
+                              ) : (
+                                <span className="text-zinc-500 text-xs flex items-center gap-1">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
+                                  Featured
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <div className="flex items-center gap-3">
-                            <span className="text-zinc-500 text-xs flex items-center gap-1">
-                              <Eye className="w-4 h-4" />
-                              {Intl.NumberFormat("en-US", {
-                                notation: "compact",
-                              }).format(views[project.slug] || 0)}
-                            </span>
-                            <span className="text-zinc-500 text-xs flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
-                              Featured
-                            </span>
-                          </div>
+
+                          <h2 className="mt-3 sm:mt-4 text-xl sm:text-2xl md:text-3xl font-bold text-zinc-100 group-hover:text-white font-display">
+                            {project.title}
+                          </h2>
+                          <p className="mt-3 sm:mt-4 leading-relaxed text-sm md:text-base duration-150 text-zinc-400 group-hover:text-zinc-300">
+                            {project.description}
+                          </p>
+
+                          {/* Tech tags */}
+                          {project.tags && project.tags.length > 0 && (
+                            <div className="mt-4 flex flex-wrap gap-1.5">
+                              {project.tags.map((tag: string) => (
+                                <span
+                                  key={tag}
+                                  className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-zinc-900 border border-zinc-700 text-zinc-400"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         </div>
 
-                        <h2 className="mt-3 sm:mt-4 text-xl sm:text-2xl md:text-3xl font-bold text-zinc-100 group-hover:text-white font-display">
-                          {project.title}
-                        </h2>
-                        <p className="mt-3 sm:mt-4 leading-relaxed text-sm md:text-base duration-150 text-zinc-400 group-hover:text-zinc-300">
-                          {project.description}
-                        </p>
-
-                        {/* Tech tags */}
-                        {project.tags && project.tags.length > 0 && (
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {project.tags.map((tag: string) => (
+                        <div className="flex justify-between items-center gap-3 pt-4 border-t border-zinc-800/60">
+                          <p className="text-zinc-200 hover:text-zinc-50 text-xs sm:text-sm font-medium">
+                            Read more <span aria-hidden="true">&rarr;</span>
+                          </p>
+                          {project.url ? (
+                            <span
+                              className="text-zinc-300 hover:text-zinc-100 text-xs sm:text-sm cursor-pointer shrink-0"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                window.open(project.url, "_blank");
+                              }}
+                            >
+                              Live Demo ↗
+                            </span>
+                          ) : (
+                            project.repository && (
                               <span
-                                key={tag}
-                                className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-zinc-900 border border-zinc-700 text-zinc-400"
+                                className="text-zinc-300 hover:text-zinc-100 text-xs sm:text-sm cursor-pointer shrink-0"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  window.open(
+                                    `https://github.com/${project.repository}`,
+                                    "_blank"
+                                  );
+                                }}
                               >
-                                {tag}
+                                GitHub ↗
                               </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="flex justify-between items-center gap-3 pt-4 border-t border-zinc-800/60">
-                        <p className="text-zinc-200 hover:text-zinc-50 text-xs sm:text-sm font-medium">
-                          Read more <span aria-hidden="true">&rarr;</span>
-                        </p>
-                        {project.url && (
-                          <span
-                            className="text-zinc-300 hover:text-zinc-100 text-xs sm:text-sm cursor-pointer shrink-0"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              window.open(project.url, "_blank");
-                            }}
-                          >
-                            Live Demo ↗
-                          </span>
-                        )}
-                      </div>
-                    </article>
-                  </Link>
-                </Card>
-              </motion.div>
-            ))}
+                            )
+                          )}
+                        </div>
+                      </article>
+                    </Link>
+                  </Card>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </section>
 

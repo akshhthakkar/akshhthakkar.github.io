@@ -183,10 +183,10 @@ export default function Home() {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: shouldSkipAnimation ? 0 : 1.0 }}
-              className="w-full md:w-1/2 flex justify-center md:justify-end h-[340px] sm:h-[400px] md:h-[500px] items-end pb-4 sm:pb-8"
+              className="w-full md:w-1/2 flex justify-center md:justify-end h-[340px] sm:h-[400px] md:h-[430px] lg:h-[500px] items-end pb-4 sm:pb-8"
             >
               <div className="flex flex-col items-center gap-5 sm:gap-6">
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-96 md:h-96">
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
                   {/* Glow ring */}
                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-zinc-600/40 via-zinc-500/20 to-transparent blur-xl scale-110 pointer-events-none z-0" />
 

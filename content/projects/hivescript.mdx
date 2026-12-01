@@ -1,0 +1,87 @@
+---
+title: "HiveScript — Agentic AI Engineering Platform"
+description: "An agentic AI software engineering platform built on Python, FastAPI, Gemini, and Pydantic — combining structured task planning, repository intelligence, and sandboxed tool execution."
+date: 2026-09-23
+repository: akshhthakkar/HiveScript
+published: true
+status: "building"
+tags: ["Python", "FastAPI", "Gemini", "Pydantic", "pytest", "MCP"]
+---
+
+**Currently Building · Started Sep 2026**
+
+**HiveScript** is an agentic AI-powered software engineering platform designed to bridge natural-language development tasks with repository-aware planning, controlled tool execution, and verifiable engineering workflows.
+
+Rather than acting as a single-turn code snippet generator, HiveScript is architected around **goal-oriented software execution** — inspecting an existing codebase first, decomposing work into Pydantic-validated plans, and executing permitted tools under strict sandboxing and human control.
+
+---
+
+## Core Philosophy
+
+Traditional AI coding assistants generate isolated snippets and leave the developer to wire files, terminal commands, tests, and reviews together. HiveScript unifies that lifecycle into three independent layers:
+
+| Layer | Responsibility |
+| :--- | :--- |
+| **Intelligence** | Understand requirements, reason over repository context, and produce structured execution plans |
+| **Execution** | Interact with local repositories and development tools through validated, sandboxed interfaces |
+| **Collaboration** | Coordinate specialized agents, review changes, and evaluate outcomes against requirements |
+
+Keeping these layers decoupled ensures LLM providers (like Gemini) and tool backends (local filesystem tools vs. MCP servers) can evolve independently without rewriting core orchestration logic.
+
+---
+
+## Implemented Foundation (M1 – M3)
+
+### M1 — FastAPI Core (Shipped · Sep 23, 2026)
+- `/api/v1` REST foundation with request validation and `run_<32-hex>` execution IDs.
+- In-memory `RunStore` protocol tracking task lifecycle states (`Pending` → `Running` → `Completed` / `Failed`).
+- Pydantic-based configuration settings and an abstract LLM provider interface.
+- Verified with `pytest` (**13/13 tests passing**), `Ruff`, and strict `mypy` type checking.
+
+### M2 — Gemini Structured Planner (Implemented)
+- Gemini-powered reasoning engine that decomposes natural-language requests into structured `ExecutionPlan` and `TaskStep` Pydantic schemas rather than unstructured prose.
+- Separates model reasoning from execution control — HiveScript validates every plan before acting on it.
+
+### M3 — Tool Calling & Repository Intelligence (Implemented)
+- Repository-aware context inspection via controlled tools (`list_files`, `read_file`, `search_code`) inside a bounded tool-execution loop.
+- Path-resolved **repository sandboxing** to reject out-of-workspace traversal and restrict execution to registered, allowlisted tools.
+
+---
+
+## Target Architecture & Roadmap (M4 – M7)
+
+Planned milestones extend the current FastAPI + Gemini + Repository Intelligence core toward full multi-agent collaboration:
+
+```text
+Developer Task (Natural Language)
+        ↓
+FastAPI Application Layer (/api/v1)
+        ↓
+Agent Orchestrator (Dependency-Aware Scheduling)
+   ├─→ Planner Agent (Gemini + Pydantic)        [Foundation Implemented]
+   ├─→ Developer Agent (File Edits & Features)  [Planned]
+   ├─→ Reviewer Agent (Quality & Risk Checks)   [Planned]
+   └─→ Evaluator Agent (Test & Spec Verification)[Planned]
+        ↓
+Tool Execution Layer (Sandboxed Local Tools + FastMCP Clients)
+```
+
+- **M4 — MCP Integration**: `FastMCP` client support for standardized external tool discovery (GitHub, terminal, database, and testing servers) alongside local tools.
+- **M5 — Multi-Agent Workflow**: Dedicated `Developer`, `Reviewer`, and `Evaluator` agents communicating via structured task messages with dependency-aware scheduling and file ownership.
+- **M6 — Evaluation & Reliability**: Iterative test-failure recovery loops with retry, time, and token limits, Git checkpoints before edits, and execution observability.
+- **M7 — Product Integrations**: Visual React workspace showing live agent activity timelines, file diffs, human-approval gates for destructive operations, and GitHub/Jira workflows.
+
+---
+
+## Security & Safety Design
+
+- **Workspace Sandboxing**: Strict path resolution and validation so agents can only access the authorized repository.
+- **Tool Allowlisting & Human Approval**: Read/search tools are separated from controlled writes and approval-gated actions (deletions, migrations, dependency installs, remote pushes).
+- **Secrets Hygiene**: Environment credentials are excluded from unnecessary model context and redacted from execution logs.
+
+---
+
+## Tech Stack
+
+- **Implemented Core**: Python, FastAPI, Gemini API, Pydantic, `pytest`, `Ruff`, `mypy`, Sandboxed Filesystem Tools
+- **Planned Extensions**: Model Context Protocol (`FastMCP`), Git Checkpoints, PostgreSQL, Redis, React Workspace
