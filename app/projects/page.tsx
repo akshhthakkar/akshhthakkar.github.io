@@ -79,9 +79,9 @@ export default function ProjectsPage() {
 
       <div className="px-4 sm:px-6 pt-24 pb-8 mx-auto space-y-10 sm:space-y-12 max-w-7xl lg:px-8 md:space-y-16 md:pt-28 lg:pt-32">
         <div className="max-w-2xl mx-auto lg:mx-0">
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
             Projects &amp; Ventures
-          </h2>
+          </h1>
           <p className="mt-3 sm:mt-4 text-sm sm:text-base text-zinc-400">
             Products, startups, and full-stack systems I've built and engineered.
           </p>

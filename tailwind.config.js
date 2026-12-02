@@ -40,8 +40,13 @@ module.exports = {
         "fade-in": "fade-in 3s ease-in-out forwards",
         "fade-left": "fade-left 3s ease-in-out forwards",
         "fade-right": "fade-right 3s ease-in-out forwards",
+        blink: "blink 1.2s ease-in-out infinite",
       },
       keyframes: {
+        blink: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0" },
+        },
         "fade-in": {
           "0%": {
             opacity: "0%",

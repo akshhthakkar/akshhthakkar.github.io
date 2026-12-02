@@ -111,20 +111,13 @@ export default function Home() {
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: introFinished ? 1 : 0 }}
-                transition={{ duration: 0.5, delay: 1.5 }}
-                className="text-white inline-block"
+                transition={{
+                  duration: 0.5,
+                  delay: shouldSkipAnimation ? 0 : 0.5,
+                }}
+                className="text-white inline-block [-webkit-text-stroke:0]"
               >
-                <motion.span
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Number.POSITIVE_INFINITY,
-                    repeatDelay: 0,
-                    ease: "easeInOut",
-                  }}
-                >
-                  .
-                </motion.span>
+                <span className="inline-block animate-blink">.</span>
               </motion.span>
             </motion.h1>
 
@@ -243,33 +236,38 @@ export default function Home() {
         </AnimatePresence>
       </main>
 
-      {/* Content Sections */}
-      {introFinished && (
-        <>
-          {/* ── About Section ──────────────────────────────────────── */}
-          <section className="w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-8 text-center md:text-left">
-            <motion.div
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-100px" }}
+      {/* Content Sections - kept in static HTML for SEO, visually revealed once intro finishes */}
+      <div
+        className={
+          introFinished
+            ? "opacity-100 transition-opacity duration-700"
+            : "opacity-0 pointer-events-none max-h-0 overflow-hidden"
+        }
+      >
+        {/* ── About Section ──────────────────────────────────────── */}
+        <section className="w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-8 text-center md:text-left">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={{
+              hidden: { opacity: 0 },
+              show: {
+                opacity: 1,
+                transition: { staggerChildren: 0.2 },
+              },
+            }}
+            className="max-w-3xl mx-auto space-y-8 text-zinc-400 leading-relaxed text-lg"
+          >
+            <motion.h2
               variants={{
-                hidden: { opacity: 0 },
-                show: {
-                  opacity: 1,
-                  transition: { staggerChildren: 0.2 },
-                },
+                hidden: { opacity: 0, y: 20 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
               }}
-              className="max-w-3xl mx-auto space-y-8 text-zinc-400 leading-relaxed text-lg"
+              className="text-2xl font-display text-zinc-100 mb-8 text-center"
             >
-              <motion.h3
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-                }}
-                className="text-2xl font-display text-zinc-100 mb-8 text-center"
-              >
-                About Me
-              </motion.h3>
+              About Me
+            </motion.h2>
 
               <motion.p
                 variants={{
@@ -423,8 +421,7 @@ export default function Home() {
               </div>
             </div>
           </motion.footer>
-        </>
-      )}
+      </div>
     </div>
   );
 }

@@ -90,6 +90,7 @@ export default function ContactPage() {
   return (
     <div className="bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0 min-h-screen relative overflow-hidden">
       <Navigation />
+      <h1 className="sr-only">Contact Aksh Thakkar</h1>
 
       {/* Background Particles */}
       <Particles

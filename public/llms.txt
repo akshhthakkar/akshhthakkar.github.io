@@ -1,0 +1,27 @@
+# Aksh Thakkar
+
+> Portfolio of Aksh Thakkar — Co-Founder & CTO at Wizuality, Full-Stack Engineer (React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL), AWS & ServiceNow Certified.
+
+- Website: https://akshthakkar.tech/
+- Resume: https://akshthakkar.tech/images/Aksh_Resume.pdf
+- GitHub: https://github.com/akshhthakkar
+- LinkedIn: https://www.linkedin.com/in/akshthakkar
+- Email: aksht455@gmail.com
+
+## Main Pages
+
+- [Home](https://akshthakkar.tech/): Bio, background, and resume download.
+- [Projects & Ventures](https://akshthakkar.tech/projects): Startup work and full-stack engineering case studies.
+- [Certifications](https://akshthakkar.tech/certifications): ServiceNow CAD & CSA, AWS Cloud Foundations, NPTEL IoT (IIT Kharagpur), Forage simulations, and hackathons.
+- [Contact](https://akshthakkar.tech/contact): Social profiles and direct contact form.
+
+## Projects
+
+- [Wizuality](https://akshthakkar.tech/projects/wizuality): Co-Founder & CTO — 3D Data Structures & Algorithms learning platform with step-driven visualization engine and Three.js rendering.
+- [HiveScript](https://akshthakkar.tech/projects/hivescript): Currently building — Agentic AI software engineering platform using Python, FastAPI, Gemini, and Pydantic.
+- [Pay365](https://akshthakkar.tech/projects/pay365): Integrated HR & Payroll operations platform with sequenced salary rules, formula DSL, PDF payslips, and bulk email.
+- [Slotify](https://akshthakkar.tech/projects/slotify): Multi-tenant appointment scheduling platform with atomic concurrency locking and 2-way Google/Apple Calendar sync.
+- [Shift](https://akshthakkar.tech/projects/shift): Fleet and transport operations platform with rule-enforced trip dispatch, maintenance, fuel logs, and vehicle ROI analytics.
+- [Rapid ERP](https://akshthakkar.tech/projects/rapid-erp): Multi-tenant manufacturing ERP covering sales, purchasing, inventory, Bill of Materials (BoM), and work centers.
+- [ERP System](https://akshthakkar.tech/projects/erp-system): Full-stack inventory, sales, PDF billing, and analytics platform.
+- [AI Image Classifier](https://akshthakkar.tech/projects/ai-image-classifier): Deep learning image recognition web app built with MobileNetV2 and Streamlit.

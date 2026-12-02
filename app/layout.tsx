@@ -9,48 +9,65 @@ import CustomCursor from "./components/custom-cursor";
 export const metadata: Metadata = {
   metadataBase: new URL("https://akshthakkar.tech"),
   title: {
-    default: "Aksh Thakkar",
+    default: "Aksh Thakkar — Full-Stack Developer & Co-Founder @Wizuality",
     template: "%s | Aksh Thakkar",
   },
   description:
-    "Computer Engineering Student at Parul University • MERN Stack Developer • AI Enthusiast. Exploring the frontiers of web development and artificial intelligence.",
+    "Portfolio of Aksh Thakkar — Co-Founder & CTO at Wizuality, Full-Stack Engineer (React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL), AWS & ServiceNow Certified.",
+  applicationName: "Aksh Thakkar Portfolio",
+  category: "technology",
   keywords: [
     "Aksh Thakkar",
-    "Aksh",
-    "Thakkar",
-    "Computer Engineer",
-    "MERN Stack",
-    "Web Developer",
-    "React Developer",
-    "Next.js Developer",
-    "AI Enthusiast",
-    "Portfolio",
+    "akshthakkar",
+    "akshthakkar.tech",
+    "Wizuality",
+    "Co-Founder and CTO",
+    "Full-Stack Developer",
     "Software Engineer",
+    "Next.js Developer",
+    "React Developer",
+    "TypeScript",
+    "Node.js",
+    "FastAPI",
+    "PostgreSQL",
+    "Prisma",
+    "Agentic AI",
+    "HiveScript",
+    "Pay365",
+    "Slotify",
+    "AWS Certified",
+    "ServiceNow CAD",
+    "ServiceNow CSA",
+    "Parul University",
   ],
   authors: [{ name: "Aksh Thakkar", url: "https://akshthakkar.tech" }],
   creator: "Aksh Thakkar",
+  publisher: "Aksh Thakkar",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://akshthakkar.tech",
-    title: "Aksh Thakkar",
+    title: "Aksh Thakkar — Full-Stack Developer & Co-Founder @Wizuality",
     description:
-      "Computer Engineering Student at Parul University • MERN Stack Developer • AI Enthusiast",
+      "Full-Stack Engineer, Co-Founder & CTO at Wizuality, AWS & ServiceNow Certified. Explore projects across 3D visualization, Agentic AI, ERP, HR/Payroll, and multi-tenant SaaS.",
     siteName: "Aksh Thakkar",
     images: [
       {
         url: "/og.png",
-        width: 1920,
-        height: 1080,
-        alt: "Aksh Thakkar Portfolio",
+        width: 1362,
+        height: 482,
+        alt: "Aksh Thakkar — Full-Stack Developer & Co-Founder @Wizuality",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aksh Thakkar",
+    title: "Aksh Thakkar — Full-Stack Developer & Co-Founder @Wizuality",
     description:
-      "Computer Engineering Student at Parul University • MERN Stack Developer • AI Enthusiast",
+      "Full-Stack Engineer, Co-Founder & CTO at Wizuality, AWS & ServiceNow Certified.",
     images: ["/og.png"],
     creator: "@akshhthakkar",
   },
@@ -62,6 +79,7 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
     shortcut: "/favicon.png",
   },
+  themeColor: "#000000",
   robots: {
     index: true,
     follow: true,
@@ -74,8 +92,93 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "7WTzwBrUfmv2YeeTAVq50cPYjgRaqGAwwaj_pJ-RTjk",
+    google: [
+      "0N785mehjLD6hgu1uuCopeuZqhQNnjEDEkOl5boDrk8",
+      "7WTzwBrUfmv2YeeTAVq50cPYjgRaqGAwwaj_pJ-RTjk",
+    ],
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://akshthakkar.tech/#website",
+      url: "https://akshthakkar.tech",
+      name: "Aksh Thakkar",
+      description:
+        "Portfolio of Aksh Thakkar — Full-Stack Developer, Co-Founder & CTO at Wizuality.",
+      publisher: { "@id": "https://akshthakkar.tech/#person" },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Person",
+      "@id": "https://akshthakkar.tech/#person",
+      name: "Aksh Thakkar",
+      alternateName: "akshhthakkar",
+      url: "https://akshthakkar.tech",
+      image: "https://akshthakkar.tech/images/profile.png",
+      email: "mailto:aksht455@gmail.com",
+      jobTitle: "Co-Founder & CTO",
+      worksFor: {
+        "@type": "Organization",
+        name: "Wizuality",
+        url: "https://dsavisualization.vercel.app/",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Parul University",
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Silver Oak University",
+        },
+      ],
+      knowsAbout: [
+        "Full-Stack Web Development",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "MongoDB",
+        "Prisma",
+        "Three.js",
+        "Agentic AI",
+        "AWS",
+        "ServiceNow",
+      ],
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "ServiceNow Certified Application Developer (CAD)",
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "ServiceNow Certified System Administrator (CSA)",
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "AWS Academy Graduate – Cloud Foundations",
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "NPTEL Introduction to Internet of Things (Elite + Silver)",
+        },
+      ],
+      sameAs: [
+        "https://github.com/akshhthakkar",
+        "https://www.linkedin.com/in/akshthakkar",
+        "https://twitter.com/akshhthakkar",
+        "https://leetcode.com/u/akshthakkar/",
+        "https://www.hackerrank.com/profile/akshthakkar",
+      ],
+    },
+  ],
 };
 
 const inter = Inter({
@@ -107,6 +210,10 @@ export default function RootLayout({
         }`.trim()}
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         <BackgroundParticles />
         <CustomCursor />
