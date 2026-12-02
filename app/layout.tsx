@@ -3,8 +3,7 @@ import { Inter } from "next/font/google";
 import LocalFont from "next/font/local";
 import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
-import BackgroundParticles from "./components/background-particles";
-import CustomCursor from "./components/custom-cursor";
+import ClientEffects from "./components/client-effects";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://akshthakkar.tech"),
@@ -184,11 +183,13 @@ const jsonLd = {
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
 });
 
 const calSans = LocalFont({
   src: "../public/fonts/CalSans-SemiBold.ttf",
   variable: "--font-calsans",
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -203,7 +204,19 @@ export default function RootLayout({
         " "
       )}
     >
-      <head></head>
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=G-ZMSWCXJL7W"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body
         className={`bg-black overflow-x-hidden ${
           process.env.NODE_ENV === "development" ? "debug-screens" : ""
@@ -215,8 +228,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        <BackgroundParticles />
-        <CustomCursor />
+        <ClientEffects />
         <Analytics />
       </body>
     </html>

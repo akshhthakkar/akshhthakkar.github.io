@@ -1,11 +1,5 @@
 "use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 type CursorVariant = "default" | "pointer" | "text";
@@ -30,15 +24,14 @@ export default function CustomCursor() {
   const [variant, setVariant] = useState<CursorVariant>("default");
   const [ripples, setRipples] = useState<TouchRipple[]>([]);
 
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const targetPos = useRef({ x: -100, y: -100 });
+  const ringPos = useRef({ x: -100, y: -100 });
+  const rafRef = useRef<number | null>(null);
   const rippleIdRef = useRef(0);
   const lastTrailRef = useRef({ x: 0, y: 0, time: 0 });
   const timeoutsRef = useRef<number[]>([]);
-
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-
-  const ringX = useSpring(cursorX, { stiffness: 320, damping: 28, mass: 0.45 });
-  const ringY = useSpring(cursorY, { stiffness: 320, damping: 28, mass: 0.45 });
 
   useEffect(() => {
     const pointerQuery = window.matchMedia("(pointer: fine) and (hover: hover)");
@@ -75,10 +68,38 @@ export default function CustomCursor() {
       };
     }
 
+    const animateRing = () => {
+      const dx = targetPos.current.x - ringPos.current.x;
+      const dy = targetPos.current.y - ringPos.current.y;
+      ringPos.current.x += dx * 0.22;
+      ringPos.current.y += dy * 0.22;
+
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`;
+      }
+
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafRef.current = window.requestAnimationFrame(animateRing);
+      } else {
+        ringPos.current.x = targetPos.current.x;
+        ringPos.current.y = targetPos.current.y;
+        if (ringRef.current) {
+          ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`;
+        }
+        rafRef.current = null;
+      }
+    };
+
+    const ensureLoop = () => {
+      if (rafRef.current === null) {
+        rafRef.current = window.requestAnimationFrame(animateRing);
+      }
+    };
+
     const spawnRipple = (x: number, y: number, kind: "tap" | "trail") => {
       const id = ++rippleIdRef.current;
       setRipples((prev) => [...prev.slice(-6), { id, x, y, kind }]);
-      const duration = kind === "tap" ? 420 : 300;
+      const duration = kind === "tap" ? 400 : 280;
       const timer = window.setTimeout(() => {
         setRipples((prev) => prev.filter((r) => r.id !== id));
       }, duration);
@@ -102,14 +123,21 @@ export default function CustomCursor() {
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType === "mouse") {
         if (!enableMouseCursor) return;
-        cursorX.set(e.clientX);
-        cursorY.set(e.clientY);
+        targetPos.current.x = e.clientX;
+        targetPos.current.y = e.clientY;
+        if (dotRef.current) {
+          dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        }
+        if (ringPos.current.x < -50) {
+          ringPos.current.x = e.clientX;
+          ringPos.current.y = e.clientY;
+        }
+        ensureLoop();
         setVisible(true);
         updateVariant(e.target);
         return;
       }
 
-      // Touch / stylus drag trail
       const now = performance.now();
       const dx = e.clientX - lastTrailRef.current.x;
       const dy = e.clientY - lastTrailRef.current.y;
@@ -151,10 +179,14 @@ export default function CustomCursor() {
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("blur", handleHide);
       document.documentElement.removeEventListener("mouseleave", handleHide);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
       timeoutsRef.current.forEach((t) => window.clearTimeout(t));
       timeoutsRef.current = [];
     };
-  }, [finePointer, reducedMotion, cursorX, cursorY]);
+  }, [finePointer, reducedMotion]);
 
   if (reducedMotion) return null;
 
@@ -167,18 +199,19 @@ export default function CustomCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
     >
-      {/* Desktop mouse cursor */}
       {finePointer && (
         <>
-          <motion.div
-            style={{ x: ringX, y: ringY }}
+          <div
+            ref={ringRef}
             className="fixed left-0 top-0 will-change-transform"
+            style={{ transform: "translate3d(-100px, -100px, 0)" }}
           >
             <div className="-translate-x-1/2 -translate-y-1/2">
-              <motion.div
-                animate={{
+              <div
+                className="h-8 w-8 rounded-full border backdrop-blur-[1px] shadow-[0_0_20px_rgba(255,255,255,0.08)] transition-[transform,opacity,border-color,background-color] duration-150 ease-out"
+                style={{
                   opacity: showMouseCursor ? 1 : 0,
-                  scale: ringScale,
+                  transform: `scale(${ringScale})`,
                   borderColor:
                     variant === "pointer"
                       ? "rgba(244, 244, 245, 0.75)"
@@ -188,65 +221,43 @@ export default function CustomCursor() {
                       ? "rgba(255, 255, 255, 0.08)"
                       : "rgba(255, 255, 255, 0)",
                 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                className="h-8 w-8 rounded-full border backdrop-blur-[1px] shadow-[0_0_20px_rgba(255,255,255,0.08)]"
               />
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            style={{ x: cursorX, y: cursorY }}
+          <div
+            ref={dotRef}
             className="fixed left-0 top-0 mix-blend-difference will-change-transform"
+            style={{ transform: "translate3d(-100px, -100px, 0)" }}
           >
             <div className="-translate-x-1/2 -translate-y-1/2">
-              <motion.div
-                animate={{
+              <div
+                className="h-2 w-2 rounded-full bg-white transition-[transform,opacity] duration-100 ease-out"
+                style={{
                   opacity: showMouseCursor ? 1 : 0,
-                  scale: dotScale,
+                  transform: `scale(${dotScale})`,
                 }}
-                transition={{ duration: 0.12, ease: "easeOut" }}
-                className="h-2 w-2 rounded-full bg-white"
               />
             </div>
-          </motion.div>
+          </div>
         </>
       )}
 
-      {/* Mobile & tablet touch tap ripples / swipe trails */}
-      <AnimatePresence>
-        {ripples.map((ripple) => (
+      {ripples.map((ripple) => (
+        <div
+          key={ripple.id}
+          style={{ left: ripple.x, top: ripple.y }}
+          className="fixed -translate-x-1/2 -translate-y-1/2"
+        >
           <div
-            key={ripple.id}
-            style={{ left: ripple.x, top: ripple.y }}
-            className="fixed -translate-x-1/2 -translate-y-1/2"
-          >
-            <motion.div
-              initial={{
-                opacity: ripple.kind === "tap" ? 0.65 : 0.35,
-                scale: ripple.kind === "tap" ? 0.35 : 0.4,
-              }}
-              animate={{
-                opacity: 0,
-                scale: ripple.kind === "tap" ? 1.75 : 1.15,
-              }}
-              exit={{ opacity: 0 }}
-              transition={{
-                duration: ripple.kind === "tap" ? 0.38 : 0.26,
-                ease: "easeOut",
-              }}
-              className="will-change-transform"
-            >
-              <div
-                className={
-                  ripple.kind === "tap"
-                    ? "h-9 w-9 rounded-full border border-zinc-100/60 bg-white/10 shadow-[0_0_16px_rgba(255,255,255,0.12)]"
-                    : "h-6 w-6 rounded-full border border-zinc-200/35 bg-white/5"
-                }
-              />
-            </motion.div>
-          </div>
-        ))}
-      </AnimatePresence>
+            className={
+              ripple.kind === "tap"
+                ? "h-9 w-9 rounded-full border border-zinc-100/60 bg-white/10 shadow-[0_0_16px_rgba(255,255,255,0.12)] animate-touch-tap"
+                : "h-6 w-6 rounded-full border border-zinc-200/35 bg-white/5 animate-touch-trail"
+            }
+          />
+        </div>
+      ))}
     </div>
   );
 }

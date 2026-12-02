@@ -5,6 +5,10 @@ const nextConfig = {
   output: "export",
   images: { unoptimized: true },
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
+  experimental: {
+    optimizeCss: true,
+    optimizePackageImports: ["lucide-react"],
+  },
 };
 
 export default withContentlayer(nextConfig);

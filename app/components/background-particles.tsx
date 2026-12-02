@@ -4,15 +4,14 @@ import { useEffect, useState } from "react";
 import Particles from "./particles";
 
 export default function BackgroundParticles() {
-  const [particleCount, setParticleCount] = useState(50);
+  const [particleCount, setParticleCount] = useState(800);
 
   useEffect(() => {
-    // Dynamically adjust particles based on window width for performance
     const updateParticles = () => {
       if (window.innerWidth < 768) {
-        setParticleCount(600); // Mobile count
+        setParticleCount(800);
       } else {
-        setParticleCount(1500); // Desktop count
+        setParticleCount(2000);
       }
     };
 
