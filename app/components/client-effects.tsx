@@ -6,9 +6,6 @@ import { useEffect, useState } from "react";
 const BackgroundParticles = dynamic(() => import("./background-particles"), {
   ssr: false,
 });
-const CustomCursor = dynamic(() => import("./custom-cursor"), {
-  ssr: false,
-});
 
 export default function ClientEffects() {
   const [ready, setReady] = useState(false);
@@ -30,10 +27,5 @@ export default function ClientEffects() {
 
   if (!ready) return null;
 
-  return (
-    <>
-      <BackgroundParticles />
-      <CustomCursor />
-    </>
-  );
+  return <BackgroundParticles />;
 }

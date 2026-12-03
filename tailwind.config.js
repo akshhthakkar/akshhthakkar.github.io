@@ -41,21 +41,11 @@ module.exports = {
         "fade-left": "fade-left 3s ease-in-out forwards",
         "fade-right": "fade-right 3s ease-in-out forwards",
         blink: "blink 1.2s ease-in-out infinite",
-        "touch-tap": "touch-tap 0.4s ease-out forwards",
-        "touch-trail": "touch-trail 0.28s ease-out forwards",
       },
       keyframes: {
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },
-        },
-        "touch-tap": {
-          "0%": { opacity: "0.65", transform: "scale(0.35)" },
-          "100%": { opacity: "0", transform: "scale(1.75)" },
-        },
-        "touch-trail": {
-          "0%": { opacity: "0.35", transform: "scale(0.4)" },
-          "100%": { opacity: "0", transform: "scale(1.15)" },
         },
         "fade-in": {
           "0%": {
