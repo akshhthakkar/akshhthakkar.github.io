@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 const navigation = [
   { name: "Projects", href: "/projects" },
@@ -29,214 +29,214 @@ export default function Home() {
   }, []);
 
   return (
-    <LazyMotion features={domAnimation}>
-      <div className="flex flex-col min-h-screen w-full overflow-x-hidden bg-gradient-to-tl from-black via-zinc-600/20 to-black duration-700">
-        {/* Navigation - Fades in after intro */}
-        <nav
-          className={`my-6 sm:my-8 w-full z-20 transition-opacity duration-700 ${
-            introFinished ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
-        >
-          <ul className="flex items-center justify-center gap-5 sm:gap-6">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm font-medium duration-500 text-zinc-400 hover:text-zinc-100"
-                >
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Main Layout Container */}
-        <main
-          className={`flex-1 flex w-full max-w-7xl mx-auto z-10 py-8 sm:py-12 px-5 sm:px-6 md:px-12 transition-all duration-700 ease-in-out
-          ${
-            introFinished
-              ? "flex-col-reverse md:flex-row items-center justify-center gap-8 md:gap-16"
-              : "flex-col items-center justify-center gap-0"
-          }`}
-        >
-          {/* Left Column: Text */}
-          <div
-            className={`flex flex-col items-center ${
-              introFinished ? "md:items-start md:text-left" : ""
-            } text-center space-y-6 w-full transition-all duration-700 ${
-              introFinished ? "md:w-1/2" : "md:w-auto"
-            }`}
-          >
-            <div className="cursor-default font-display relative flex flex-col items-center">
-              {/* Top Line */}
-              <m.div
-                initial={
-                  shouldSkipAnimation
-                    ? false
-                    : { x: "30%", opacity: 0, scaleX: 0.5 }
-                }
-                animate={{
-                  x: !introFinished ? 0 : "50%",
-                  opacity: !introFinished ? 1 : 0,
-                  scaleX: !introFinished ? 1 : 0.5,
-                }}
-                transition={{
-                  duration: shouldSkipAnimation ? 0.4 : 0.8,
-                  ease: "easeOut",
-                }}
-                className="w-full max-w-lg h-px bg-gradient-to-r from-transparent via-zinc-300/50 to-transparent mb-4"
-              />
-
-              {/* Name Animation (opacity: 1 from first paint so LCP has zero render delay) */}
-              <m.h1
-                initial={
-                  shouldSkipAnimation ? false : { letterSpacing: "0.12em" }
-                }
-                animate={{ letterSpacing: "0em" }}
-                transition={{
-                  duration: shouldSkipAnimation ? 0.35 : 0.85,
-                  ease: "easeOut",
-                }}
-                onAnimationComplete={() => {
-                  setIntroFinished(true);
-                }}
-                className="py-2 text-4xl text-transparent bg-white text-edge-outline sm:text-6xl md:text-7xl lg:text-8xl whitespace-nowrap bg-clip-text leading-tight z-20"
+    <div className="flex flex-col min-h-screen w-full overflow-x-hidden bg-gradient-to-tl from-black via-zinc-600/20 to-black duration-1000">
+      {/* Navigation - Fades in after intro */}
+      <nav
+        className={`my-6 sm:my-8 w-full z-20 transition-opacity duration-1000 ${
+          introFinished ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <ul className="flex items-center justify-center gap-5 sm:gap-6">
+          {navigation.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="text-sm font-medium duration-500 text-zinc-400 hover:text-zinc-100"
               >
-                aksh thakkar
-                <m.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: introFinished ? 1 : 0 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: shouldSkipAnimation ? 0 : 0.15,
-                  }}
-                  className="text-white inline-block [-webkit-text-stroke:0]"
-                >
-                  <span className="inline-block animate-blink">.</span>
-                </m.span>
-              </m.h1>
+                {item.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-              {/* Bottom Line */}
-              <m.div
-                initial={
-                  shouldSkipAnimation
-                    ? false
-                    : { x: "-30%", opacity: 0, scaleX: 0.5 }
-                }
-                animate={{
-                  x: !introFinished ? 0 : "-50%",
-                  opacity: !introFinished ? 1 : 0,
-                  scaleX: !introFinished ? 1 : 0.5,
-                }}
+      {/* Main Layout Container */}
+      <main
+        className={`flex-1 flex w-full max-w-7xl mx-auto z-10 py-8 sm:py-12 px-5 sm:px-6 md:px-12 transition-all duration-1000 ease-in-out
+        ${
+          introFinished
+            ? "flex-col-reverse md:flex-row items-center justify-center gap-8 md:gap-16"
+            : "flex-col items-center justify-center gap-0"
+        }`}
+      >
+        {/* Left Column: Text */}
+        <motion.div
+          layout
+          transition={{ duration: 1, ease: "easeInOut" }}
+          className={`flex flex-col items-center ${
+            introFinished ? "md:items-start md:text-left" : ""
+          } text-center space-y-6 w-full ${
+            introFinished ? "md:w-1/2" : "md:w-auto"
+          }`}
+        >
+          <div className="cursor-default font-display relative flex flex-col items-center">
+            {/* Top Line */}
+            <motion.div
+              initial={{ x: "50%", opacity: 0, scaleX: 0.5 }}
+              animate={{
+                x: !introFinished ? 0 : "50%",
+                opacity: !introFinished ? 1 : 0,
+                scaleX: !introFinished ? 1 : 0.5,
+              }}
+              transition={{
+                duration: shouldSkipAnimation ? 0.8 : 1.5,
+                ease: "easeOut",
+              }}
+              className="w-full max-w-lg h-px bg-gradient-to-r from-transparent via-zinc-300/50 to-transparent mb-4"
+            />
+
+            {/* Name Animation */}
+            <motion.h1
+              layoutId="hero-title"
+              initial={{
+                opacity: 0,
+                lineHeight: "0em",
+                letterSpacing: "0.25em",
+              }}
+              animate={{
+                opacity: 1,
+                lineHeight: "1em",
+                letterSpacing: "0em",
+              }}
+              transition={{
+                duration: shouldSkipAnimation ? 0.8 : 3,
+                ease: "easeOut",
+              }}
+              onAnimationComplete={() => {
+                setIntroFinished(true);
+              }}
+              className="py-2 text-4xl text-transparent bg-white text-edge-outline sm:text-6xl md:text-7xl lg:text-8xl whitespace-nowrap bg-clip-text leading-tight z-20"
+            >
+              aksh thakkar
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: introFinished ? 1 : 0 }}
                 transition={{
-                  duration: shouldSkipAnimation ? 0.4 : 0.8,
-                  ease: "easeOut",
+                  duration: 0.5,
+                  delay: shouldSkipAnimation ? 0 : 0.5,
                 }}
-                className="w-full max-w-lg h-px bg-gradient-to-r from-transparent via-zinc-300/50 to-transparent mt-4"
-              />
-            </div>
+                className="text-white inline-block [-webkit-text-stroke:0]"
+              >
+                <span className="inline-block animate-blink">.</span>
+              </motion.span>
+            </motion.h1>
 
-            {/* Tagline */}
-            <AnimatePresence>
-              {introFinished && (
-                <m.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: shouldSkipAnimation ? 0.4 : 0.7,
-                    delay: shouldSkipAnimation ? 0 : 0.15,
-                    ease: "easeOut",
-                  }}
-                  className="text-sm md:text-base text-zinc-400 max-w-md md:max-w-xl leading-relaxed"
-                >
-                  <h2 className="break-words font-display">
-                    Co-Founder &amp; CTO{" "}
-                    <Link
-                      href="https://dsavisualization.vercel.app/"
-                      target="_blank"
-                      className="text-zinc-100 underline decoration-zinc-600 underline-offset-4 hover:decoration-zinc-300 transition-colors"
-                    >
-                      @Wizuality
-                    </Link>
-                    <br className="hidden md:block" />
-                    <span className="mt-2 inline-block text-zinc-500">
-                      Full-Stack Developer &nbsp;·&nbsp; AWS Certified &nbsp;·&nbsp; ServiceNow Certified
-                    </span>
-                  </h2>
-                </m.div>
-              )}
-            </AnimatePresence>
+            {/* Bottom Line */}
+            <motion.div
+              initial={{ x: "-50%", opacity: 0, scaleX: 0.5 }}
+              animate={{
+                x: !introFinished ? 0 : "-50%",
+                opacity: !introFinished ? 1 : 0,
+                scaleX: !introFinished ? 1 : 0.5,
+              }}
+              transition={{
+                duration: shouldSkipAnimation ? 0.8 : 1.5,
+                ease: "easeOut",
+              }}
+              className="w-full max-w-lg h-px bg-gradient-to-r from-transparent via-zinc-300/50 to-transparent mt-4"
+            />
           </div>
 
-          {/* Right Column: Photo */}
+          {/* Tagline */}
           <AnimatePresence>
             {introFinished && (
-              <m.div
-                initial={{ opacity: 0, x: 32 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: shouldSkipAnimation ? 0 : 0.25 }}
-                className="w-full md:w-1/2 flex justify-center md:justify-end h-[340px] sm:h-[400px] md:h-[430px] lg:h-[500px] items-end pb-4 sm:pb-8"
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: shouldSkipAnimation ? 0.8 : 1.5,
+                  delay: shouldSkipAnimation ? 0 : 0.5,
+                  ease: "easeOut",
+                }}
+                className="text-sm md:text-base text-zinc-400 max-w-md md:max-w-xl leading-relaxed"
               >
-                <div className="flex flex-col items-center gap-5 sm:gap-6">
-                  <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
-                    {/* Glow ring */}
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-br from-zinc-600/40 via-zinc-500/20 to-transparent blur-xl scale-110 pointer-events-none z-0" />
-
-                    {/* Circle Container */}
-                    <div className="absolute inset-0 rounded-full bg-zinc-800 overflow-hidden shadow-2xl z-10 ring-1 ring-zinc-700/60">
-                      <img
-                        src="/images/profile.png"
-                        alt="Aksh Thakkar Body"
-                        width={500}
-                        height={500}
-                        decoding="async"
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[115%] max-w-none h-auto object-cover"
-                      />
-                      <div className="absolute inset-0 rounded-full shadow-[inset_0_10px_20px_rgba(0,0,0,0.2)] pointer-events-none" />
-                    </div>
-
-                    {/* Pop-out Layer (Head) */}
-                    <m.div
-                      initial={{ opacity: 0, y: 0, x: "-50%" }}
-                      animate={{ opacity: 1, y: 0, x: "-50%" }}
-                      className="absolute bottom-0 left-1/2 w-[115%] max-w-none z-20 pointer-events-none"
-                      style={{
-                        maskImage:
-                          "linear-gradient(to top, transparent 45%, black 55%)",
-                        WebkitMaskImage:
-                          "linear-gradient(to top, transparent 45%, black 55%)",
-                      }}
-                    >
-                      <img
-                        src="/images/profile.png"
-                        alt="Aksh Thakkar Head"
-                        width={500}
-                        height={500}
-                        decoding="async"
-                        className="w-full h-auto object-cover"
-                      />
-                    </m.div>
-                  </div>
-
-                  {/* Subtitle below photo */}
-                  <m.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.6,
-                      delay: shouldSkipAnimation ? 0 : 0.45,
-                    }}
-                    className="text-zinc-500 text-sm text-center max-w-xs leading-relaxed"
+                <h2 className="break-words font-display">
+                  Co-Founder &amp; CTO{" "}
+                  <Link
+                    href="https://dsavisualization.vercel.app/"
+                    target="_blank"
+                    className="text-zinc-100 underline decoration-zinc-600 underline-offset-4 hover:decoration-zinc-300 transition-colors"
                   >
-                    Building stuff that makes complex things{" "}
-                    <span className="text-zinc-400">simple</span>.
-                  </m.p>
-                </div>
-              </m.div>
+                    @Wizuality
+                  </Link>
+                  <br className="hidden md:block" />
+                  <span className="mt-2 inline-block text-zinc-500">
+                    Full-Stack Developer &nbsp;·&nbsp; AWS Certified &nbsp;·&nbsp; ServiceNow Certified
+                  </span>
+                </h2>
+              </motion.div>
             )}
           </AnimatePresence>
-        </main>
+        </motion.div>
+
+        {/* Right Column: Photo */}
+        <AnimatePresence>
+          {introFinished && (
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, delay: shouldSkipAnimation ? 0 : 1.0 }}
+              className="w-full md:w-1/2 flex justify-center md:justify-end h-[340px] sm:h-[400px] md:h-[430px] lg:h-[500px] items-end pb-4 sm:pb-8"
+            >
+              <div className="flex flex-col items-center gap-5 sm:gap-6">
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                  {/* Glow ring */}
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-zinc-600/40 via-zinc-500/20 to-transparent blur-xl scale-110 pointer-events-none z-0" />
+
+                  {/* Circle Container */}
+                  <div className="absolute inset-0 rounded-full bg-zinc-800 overflow-hidden shadow-2xl z-10 ring-1 ring-zinc-700/60">
+                    <img
+                      src="/images/profile.png"
+                      alt="Aksh Thakkar Body"
+                      width={500}
+                      height={500}
+                      decoding="async"
+                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[115%] max-w-none h-auto object-cover"
+                    />
+                    <div className="absolute inset-0 rounded-full shadow-[inset_0_10px_20px_rgba(0,0,0,0.2)] pointer-events-none" />
+                  </div>
+
+                  {/* Pop-out Layer (Head) */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 0, x: "-50%" }}
+                    animate={{ opacity: 1, y: 0, x: "-50%" }}
+                    className="absolute bottom-0 left-1/2 w-[115%] max-w-none z-20 pointer-events-none"
+                    style={{
+                      maskImage:
+                        "linear-gradient(to top, transparent 45%, black 55%)",
+                      WebkitMaskImage:
+                        "linear-gradient(to top, transparent 45%, black 55%)",
+                    }}
+                  >
+                    <img
+                      src="/images/profile.png"
+                      alt="Aksh Thakkar Head"
+                      width={500}
+                      height={500}
+                      decoding="async"
+                      className="w-full h-auto object-cover"
+                    />
+                  </motion.div>
+                </div>
+
+                {/* Subtitle below photo */}
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.8,
+                    delay: shouldSkipAnimation ? 0 : 2.2,
+                  }}
+                  className="text-zinc-500 text-sm text-center max-w-xs leading-relaxed"
+                >
+                  Building stuff that makes complex things{" "}
+                  <span className="text-zinc-400">simple</span>.
+                </motion.p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
 
       {/* Content Sections - kept in static HTML for SEO, visually revealed once intro finishes */}
       <div
@@ -248,7 +248,7 @@ export default function Home() {
       >
         {/* ── About Section ──────────────────────────────────────── */}
         <section className="w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-8 text-center md:text-left">
-          <m.div
+          <motion.div
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-100px" }}
@@ -261,7 +261,7 @@ export default function Home() {
             }}
             className="max-w-3xl mx-auto space-y-8 text-zinc-400 leading-relaxed text-lg"
           >
-            <m.h2
+            <motion.h2
               variants={{
                 hidden: { opacity: 0, y: 20 },
                 show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -269,9 +269,9 @@ export default function Home() {
               className="text-2xl font-display text-zinc-100 mb-8 text-center"
             >
               About Me
-            </m.h2>
+            </motion.h2>
 
-              <m.p
+              <motion.p
                 variants={{
                   hidden: { opacity: 0, y: 20 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -280,9 +280,9 @@ export default function Home() {
                 I'm a Computer Science Engineering student and full-stack engineer
                 with deep hands-on experience building production systems, 3D
                 visualizers, and AI-driven platforms.
-              </m.p>
+              </motion.p>
 
-              <m.p
+              <motion.p
                 variants={{
                   hidden: { opacity: 0, y: 20 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -300,9 +300,9 @@ export default function Home() {
                 step-driven visualization engine, WebGL rendering pipeline with
                 Three.js, Fastify micro-services, and multi-tenant university
                 infrastructure.
-              </m.p>
+              </motion.p>
 
-              <m.p
+              <motion.p
                 variants={{
                   hidden: { opacity: 0, y: 20 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -311,9 +311,9 @@ export default function Home() {
                 I hold AWS Cloud Foundations and ServiceNow (CAD &amp; CSA)
                 certifications, combining cloud infrastructure with solid
                 software architecture.
-              </m.p>
+              </motion.p>
 
-              <m.p
+              <motion.p
                 variants={{
                   hidden: { opacity: 0, y: 20 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -329,12 +329,12 @@ export default function Home() {
                   WallpaperVerse
                 </Link>
                 , blending clean aesthetic interfaces with functional design.
-              </m.p>
-            </m.div>
+              </motion.p>
+            </motion.div>
           </section>
 
           {/* ── Resume Button ────────────────────────────────────────── */}
-          <m.div
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -361,10 +361,10 @@ export default function Home() {
               </svg>
               Download Resume
             </Link>
-          </m.div>
+          </motion.div>
 
           {/* ── Footer ──────────────────────────────────────────────── */}
-          <m.footer
+          <motion.footer
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
@@ -422,9 +422,8 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-          </m.footer>
+          </motion.footer>
       </div>
     </div>
-    </LazyMotion>
   );
 }
